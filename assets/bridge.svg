@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">CpuLesMcu: one SPI input, three two-output profiles</title>
+  <desc id="desc">Concept diagram, not measured data. The SPI bridge decodes a 16-bit frame. Pick two of eight-bit GPIO, PWM and UART transmit.</desc>
+  <defs>
+    <radialGradient id="board" cx="45%" cy="50%" r="72%">
+      <stop stop-color="#133c4b"/><stop offset="1" stop-color="#07131f"/>
+    </radialGradient>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#77bcc3" opacity=".24"/>
+    </pattern>
+    <linearGradient id="package" x2="0" y2="1">
+      <stop stop-color="#193648"/><stop offset="1" stop-color="#061925"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="500" fill="url(#board)" rx="24"/>
+  <rect x="12" y="12" width="1256" height="476" rx="19" fill="url(#grid)" stroke="#32515e"/>
+  <g fill="#9bbac4" font-family="DejaVu Sans Mono, monospace" font-size="19">
+    <text x="55" y="63" fill="#dcf7f9" font-size="32" font-weight="bold">CpuLesMcu</text>
+    <text x="1225" y="61" text-anchor="end" letter-spacing="3">RTL / CONCEPT</text>
+    <path stroke="#456372" d="M55 86H1225M55 424H1225"/>
+    <text x="56" y="464">MODE 0 · MSB FIRST</text>
+    <text x="1225" y="464" text-anchor="end" fill="#95e5dc">THREE PROFILES · CHOOSE TWO OUTPUT FUNCTIONS</text>
+    <text x="56" y="210" fill="#e4f5fa" font-size="55" font-weight="bold">SPI</text>
+    <text x="58" y="343">opcode + data</text>
+    <text x="57" y="286" fill="#65eadb" font-size="27">16 bits</text>
+  </g>
+  <g stroke-width="4" stroke-linejoin="round" fill="none">
+    <path stroke="#44c9c3" d="M237 226H284L316 194H420M237 257H420M237 288H284L316 320H420"/>
+    <path stroke="#5ee0cb" d="M678 194H741L782 153H836M678 257H836"/>
+    <path stroke="#ffc463" d="M678 320H741L782 361H836"/>
+  </g>
+  <g fill="#071b27" stroke="#8eead8" stroke-width="4">
+    <circle cx="237" cy="226" r="6"/><circle cx="237" cy="257" r="6"/><circle cx="237" cy="288" r="6"/>
+    <circle cx="836" cy="153" r="6"/><circle cx="836" cy="257" r="6"/><circle cx="836" cy="361" r="6" stroke="#ffc463"/>
+  </g>
+  <g stroke="#96aeb3" stroke-width="11" stroke-dasharray="12 13">
+    <path d="M452 129H646M452 385H646M421 161V355M677 161V355"/>
+  </g>
+  <rect x="423" y="131" width="252" height="252" rx="16" stroke="#658794" stroke-width="3" fill="url(#package)"/>
+  <rect x="435" y="143" width="228" height="228" rx="10" stroke="#446071" fill="none"/>
+  <circle cx="454" cy="162" r="6" fill="#9cb8bd"/>
+  <g font-family="DejaVu Sans Mono, monospace">
+    <g text-anchor="middle">
+      <text x="549" y="220" fill="#87e5dc" font-size="18" letter-spacing="3">HARDWARE</text>
+      <text x="549" y="276" fill="#f0f7f8" font-size="44" font-weight="bold">BRIDGE</text>
+      <text x="549" y="320" fill="#9eb8c3" font-size="19">no CPU model</text>
+    </g>
+    <g font-size="30" font-weight="bold" fill="#e3faf8">
+      <text x="868" y="163">GPIO ×8</text>
+      <text x="868" y="267">PWM</text>
+      <text x="868" y="371" fill="#ffd088">UART TX</text>
+    </g>
+  </g>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="5" fill="none" stroke="#66e4cf">
+    <path d="M1047 140H1060V166H1070V140H1083V166H1094V140H1106V166H1143V140H1156V166H1170V140H1196V166H1218"/>
+    <path d="M1047 271H1057V241H1074V271H1111V241H1128V271H1165V241H1182V271H1218"/>
+    <path stroke="#ffc463" d="M1047 346H1060V375H1088V346H1116V375H1144V346H1158V375H1172V346H1218"/>
+  </g>
+</svg>

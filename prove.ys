@@ -1,0 +1,23 @@
+# Bounded checks use unconstrained inputs unless explicitly constrained.
+# SAT states precede clock edges. A renewal at edge 2 expires at edge 10 (state 11).
+read_verilog -sv recipes.sv
+design -save library
+prep -top tripwire
+sat -verify -seq 8 -set fault 1 -prove gates 0
+sat -verify -seq 8 -set-at 1 rst 1 -set arm 1 -prove gates 0 -prove-skip 1
+design -load library
+prep -top tiny_asic
+sat -verify -seq 8 -set permit 0 -prove enable 0
+sat -verify -seq 8 -set-at 1 fault 1 -set request 1 -prove enable 0 -prove-skip 1
+design -load library
+prep -top current_keeper
+sat -verify -seq 8 -set limit 0 -prove gate 0
+sat -verify -seq 8 -set-at 1 valid 0 -set start 0 -prove gate 0 -prove-skip 1
+design -load library
+prep -top dead_man
+sat -verify -seq 12 -set-at 1 rst 1 -set heartbeat 1 -prove gates 0 -prove-skip 1
+sat -verify -seq 12 -set-at 1 rst 1 -set-at 1 heartbeat 0 -set heartbeat 1 -prove gates 0 -prove-skip 10
+design -load library
+prep -top thermostat
+sat -verify -seq 8 -set low 11 -set high 10 -prove heat 0 -prove-skip 1
+sat -verify -seq 8 -set low 8 -set high 10 -set sample 10 -prove heat 0 -prove-skip 1

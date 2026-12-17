@@ -2,57 +2,80 @@
 
 # CpuLesMcu
 
-Drive two peripheral functions with a two-byte SPI command. The bridge uses
-clocked logic rather than a CPU or an interrupt handler.
+**What can a microcontroller do while the CPU sits still?**
 
-![SPI bridge concept: choose two of GPIO, PWM and UART TX](assets/bridge.svg)
+Try a 64-line SPI expander, capture the last eleven samples before a fault,
+or cut a PWM pulse at a current threshold. Ten executable circuits define
+what the hardware should do. Four passive builds explore how to map them to silicon.
 
-**RTL preview, not firmware.** The goal is to boot a PIC18F56Q35 without
-executing a CPU instruction. The simulation runs on a host and starts with
-an explicit reset. It does not prove that the logic fits the chip or boots
-on a board.
+[日本語](README.ja.md) · [Hardware and lab notes](BENCH.md) · [RTL](recipes.sv) · [Tests](recipe_tb.sv)
 
-## Choose a profile
+![Verilator samples from a thermal hysteresis loop and a peak current limiter](feedback.svg)
 
-| Top module | Outputs | Example commands (hex) |
-| --- | --- | --- |
-| [`bridge`](bridge.sv) | 8 GPIO + PWM | `10 A5` sets all eight pins together; `20 80` requests 50% duty |
-| [`gpio_uart`](profiles.sv) | 8 GPIO + UART TX | `10 A5` sets GPIO; `30 41` sends ASCII A when idle |
-| [`pwm_uart`](profiles.sv) | PWM + UART TX | `20 00` requests off; `30 41` sends ASCII A when idle |
+The blue signal feeds back into the circuit. The green trace drives a **simulated**
+load. The red lines are thresholds. In the lower trace, a sample can overshoot
+100 before the gate drops. Time is in model ticks. No board results yet.
 
-Each command is one 16-bit, mode-0, MSB-first transaction. Keep CS low
-across both bytes, then raise CS to commit. PWM changes at a period boundary.
-UART is **TX-only, 8N1**. Requests received while busy are **dropped**, not
-queued. Leave more than ten bit periods between UART commits. There is no
-busy pin on the paired profiles, no SPI readback and no ADC.
-
-See [the interface contract](CONTRACT.md) for sampling margins, reset,
-the full-on duty special case and the target clock constraints.
-
-## Run the checks
-
-On Linux with Verilator 5.x, a C++ compiler, Make, Yosys and coreutils:
+## Start with a circuit
 
 ```sh
-git clone https://github.com/nekonoe41/CpuLesMcu.git
+git clone https://github.com/OnigiriCore/CpuLesMcu.git
 cd CpuLesMcu
 sha256sum -c SHA256SUMS
+python3 cook.py pinzilla /tmp/pin64 --width 64
+python3 cook.py current_keeper /tmp/current --part dsPIC33CK256MP508
+python3 cook.py thermostat /tmp/thermal
+```
+
+Choose fresh output directories. Each gets one synthesizable SystemVerilog module
+and a JSON manifest. The first listed candidate is the default. A different
+candidate changes the intended mapping, not the reference behavior. No network,
+compiler or board is needed to generate a module.
+
+| Recipe | What to try | Candidate · goal | LUT4 / FF |
+|---|---|---|---:|
+| `pinzilla` | Sample 64 inputs while updating masked direction and data | AK · Z2 | 430 / 411 |
+| `tripwire` | Shut off eight gates and require a fresh arm edge | AK, CK · Z2 | 11 / 2 |
+| `thermostat` | Hold state between two thresholds, turn off on invalid input | CM · Z1 | 51 / 1 |
+| `current_keeper` | Limit each pulse, even when the demand stays high | AK, CK · Z2 | 23 / 2 |
+| `pulse_catcher` | Measure high time and period on four independent channels | AK, CM · Z2 | 270 / 276 |
+| `event_recorder` | Freeze a ring with up to 11 pre-trigger samples, the crossing and four later samples | AK, CM · Z2 | 315 / 205 |
+| `dead_man` | Drop eight outputs after eight ticks without a rising heartbeat | Q · Z0, CK · Z2 | 19 / 5 |
+| `wave_machine` | Swap two eight-word waveform banks without tearing | AK, CM · Z2 | 219 / 213 |
+| `pulse_translator` | Divide by four, delay two ticks, pulse for three | T, Q · Z0 | 13 / 7 |
+| `tiny_asic` | Interlock with three inputs, two outputs and edge re-arm | T · Z0 | 4 / 2 |
+
+AK = dsPIC33AK512MPS512 · CK = dsPIC33CK256MP508 · CM = PIC32CM1216MC00048 ·
+Q = PIC18F56Q35 · T = PIC16F13214.
+
+**Z0** aims for zero CPU instructions from reset. **Z1** allows setup then
+sleep. **Z2** allows CPU activity elsewhere with no service routine in the
+steady-state path. These are targets. None has passed a physical autonomy test.
+Generic Yosys LUT4 and flip-flop counts describe the reference model only.
+The MCU implementation needs dedicated peripherals, configuration and routing.
+There is no path to flash an SV file onto a dsPIC.
+
+## Reproduce the checks
+
+Use Linux, Python 3.10+, Verilator, a C++20 compiler, Make and Yosys with ABC.
+The scripts expect `verilator` and `yosys` on PATH.
+
+```sh
+python3 verify.py
+python3 mutation.py
 sh check.sh
 ```
 
-The script uses a temporary build directory. The checks cover:
-
-- [SPI frames](tb.sv): 256 GPIO values, 48 wrong lengths, five PWM duty
-  settings, unknown opcode, boot with CS low and reset recovery.
-- [UART serializer](bench.cpp): all 256 byte values, ten reset positions
-  and repeated requests during transmission.
-- [Both UART profiles](paired.cpp): SPI-to-TX waveform, malformed frames,
-  GPIO and PWM updates during TX and a dropped second byte.
-- Generic LUT4 synthesis and Verilog netlist reparse for each top module.
-
-Verified with Verilator 5.020, GCC 15 and Yosys 0.33. Generic synthesis is
-not device placement, routing or timing closure. No pin map, board proof,
-bitstream, HEX, vendor SDK or flash procedure is included.
+- [verify.py](verify.py) checks 17 recipe/part pairs and 17 invalid requests,
+  synthesizes and re-reads 11 netlists including 85-bit Pinzilla, runs ten bounded
+  SAT checks and simulates all ten circuits. A second model checks all 9,096
+  feedback samples and the plot.
+- [mutation.py](mutation.py) introduces five faults in temporary copies. Each
+  must produce a SAT counterexample. The proof bounds are 8 or 12 steps.
+- [check.sh](check.sh) retains the original three [SPI bridge regressions](CONTRACT.md).
+  Their two-byte frames are a separate protocol.
+- [targets.sh](targets.sh) adds vendor builds, GPIO register doubles and an
+  emulated Arm instruction test. See [setup and limits](BENCH.md).
 
 ## License
 

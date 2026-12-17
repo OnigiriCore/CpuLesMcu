@@ -1,3 +1,5 @@
+<img align="right" src="onigiri-icon.svg" width="104" alt="CpuLesMcu">
+
 # CpuLesMcu
 
 Drive two peripheral functions with a two-byte SPI command. The bridge uses

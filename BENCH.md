@@ -1,4 +1,7 @@
-# From model to bench
+# Passive probes and reference acceptance criteria
+
+For the separate **active-output** firmware, pin maps and their limitations,
+start with [LAB.md](LAB.md). Do not mix the raw and full Pinzilla harnesses.
 
 ## Reproduction record · 2026-12-18
 
@@ -26,8 +29,7 @@ python3 cook.py pinzilla /tmp/ak84 --width 84 --dfp "$DFP" --omit RA0
 
 Use `sh ak_check.sh` alone for the AK subset. The scripts create temporary
 ELFs, check them and clean up. All four builds are **passive link probes**.
-No application here enables power outputs or implements a complete autonomous
-firmware path. Do not flash these probes as control firmware.
+These four probes leave the drivers disabled. Do not flash these probes as control firmware.
 
 | Target | Evidence | Remaining implementation |
 |---|---|---|
@@ -103,7 +105,10 @@ independent hardware inhibit before connection to any power stage.
   for separate start-up and errata constraints. Both need vendor CLB mapping,
   reset-state equivalence and a usable independent clock.
 
-## First hardware session after device mapping
+## Acceptance goals for the full reference models
+
+These are end goals. See [the bench matrix](LAB.md#choose-a-test) for the
+subset implemented in each active image.
 
 Keep motor supply off and disconnect actuators. Use a logic analyzer and a
 current-limited signal source within board limits. Record part, silicon revision,

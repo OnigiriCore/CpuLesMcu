@@ -6,15 +6,28 @@
 
 Try a 64-line SPI expander, capture the last eleven samples before a fault,
 or cut a PWM pulse at a current threshold. Ten executable circuits define
-what the hardware should do. Four passive builds explore how to map them to silicon.
+what the hardware should do. Five Microchip parts now have 19 bench builds
+covering these ten experiments. The hardware versions have specific limits.
 
-[日本語](README.ja.md) · [Hardware and lab notes](BENCH.md) · [RTL](recipes.sv) · [Tests](recipe_tb.sv)
+[日本語](README.ja.md) · [Active firmware](LAB.md) · [Passive probes](BENCH.md) · [RTL](recipes.sv) · [Tests](recipe_tb.sv)
 
 ![Verilator samples from a thermal hysteresis loop and a peak current limiter](feedback.svg)
 
 The blue signal feeds back into the circuit. The green trace drives a **simulated**
 load. The red lines are thresholds. In the lower trace, a sample can overshoot
 100 before the gate drops. Time is in model ticks. No board results yet.
+
+## Try the feedback loop
+
+On a bare PIC32CM1216MC00048, connect PA07 to PA04 through 10 kΩ and
+PA04 to ground through 1 µF. Two comparators and a latch should alternately
+charge and discharge the capacitor while the CPU sleeps. The ideal period
+is 2.72 ms. [Build cm3 and measure it](LAB.md#start-with-a-real-feedback-loop).
+
+**Logic bench only.** Disconnect drivers, power stages and motors. Read the
+[pin assignments and limits](LAB.md) first. The two Pinzilla protocols
+give RF7 different roles. Only the raw variant attempts CPU-free transfers.
+The full 85-lane version polls. No physical autonomy claim yet.
 
 ## Start with a circuit
 
@@ -32,7 +45,7 @@ and a JSON manifest. The first listed candidate is the default. A different
 candidate changes the intended mapping, not the reference behavior. No network,
 compiler or board is needed to generate a module.
 
-| Recipe | What to try | Candidate · goal | LUT4 / FF |
+| Recipe | What to try | RTL mapping goal | LUT4 / FF |
 |---|---|---|---:|
 | `pinzilla` | Sample 64 inputs while updating masked direction and data | AK · Z2 | 430 / 411 |
 | `tripwire` | Shut off eight gates and require a fresh arm edge | AK, CK · Z2 | 11 / 2 |
@@ -76,6 +89,9 @@ sh check.sh
   Their two-byte frames are a separate protocol.
 - [targets.sh](targets.sh) adds vendor builds, GPIO register doubles and an
   emulated Arm instruction test. See [setup and limits](BENCH.md).
+- [build_lab.sh](build_lab.sh) builds the active variants separately using
+  XC-DSC, XC32 and XC8. It never programs a board. See [LAB.md](LAB.md) for
+  the checks, pin maps and differences from the model.
 
 ## License
 

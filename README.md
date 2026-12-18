@@ -4,13 +4,48 @@
 
 **What can a microcontroller do while the CPU sits still?**
 
-Try a 64-line SPI expander, capture the last eleven samples before a fault,
-or cut a PWM pulse at a current threshold. Ten executable circuits define
-what the hardware should do. Five Microchip parts now have 25 bench builds
-covering these ten experiments, plus three experimental startup layouts.
-See [logic captures, CPU use and measured limits of the tests](VALIDATION.md).
+Read up to **85 GPIO pins over SPI** on a dsPIC33AK512MPS512, build a
+two-threshold oscillator with a PIC32CM, or latch a fault without an interrupt.
+Explore ten circuits in simulation and compare them with the
+[25 bench images for five MCUs](LAB.md#choose-a-test). Three more images
+explore startup. **Board measurements are still pending.**
 
-[日本語](README.ja.md) · [Active firmware](LAB.md) · [Passive probes](BENCH.md) · [RTL](recipes.sv) · [Tests](recipe_tb.sv)
+[日本語](README.ja.md) · [Bench firmware](LAB.md) · [Input probes](BENCH.md) · [Validation](VALIDATION.md) · [Models](recipes.sv) · [Tests](recipe_tb.sv)
+
+## Pinzilla · read and drive GPIO over SPI
+
+On the **dsPIC33AK512MPS512, TQFP128**, pick the firmware by what you need
+to do. The harness changes with the image. [Check the pin map first](LAB.md#pinzilla--dspic33ak512mps512-tqfp128-only).
+
+| Image | GPIO counts | GPIO readback | How outputs change | RF7 |
+|---|---|---|---|---|
+| full | 64, 80, 85 | Yes, via MISO | CPU polls SPI signals and updates masked direction and data | High inhibits |
+| raw | 64, 80, 82 | No | DMA writes fixed output banks on a commit edge | Rising edge commits |
+| stream | 64, 80, 82 | No | DMA writes fixed output banks on receive completion | Hold low |
+
+**Read without changing any pins.** In full mode, use SPI mode 0, MSB first.
+Send `A5` followed by three N-bit fields, all zero. The zero mask preserves
+the current direction and data. For external inputs, first make sure the
+selected pins are inputs. Set their mask bits to 1 and direction bits to 0
+in a preceding transaction if needed. Direction 1 enables output.
+
+| Example | MOSI stimulus generator | Exact clocks | First bits on MISO |
+|---|---|---:|---|
+| 64 GPIO | `python3 bench_io.py full 64 0 0 0` | 200 | D63 through D0 |
+| 80 GPIO | `python3 bench_io.py full 80 0 0 0` | 248 | D79 through D0 |
+| 85 GPIO | `python3 bench_io.py full 85 0 0 0` | 263 | D84 through D0 |
+
+The commands only print test vectors. Capture from **the first clock**, including
+the command byte. The [firmware](pin_lab.c) samples PORT banks in sequence at
+selection, before committing changes at CS release. A read of an output returns
+its pad level. Use 80 GPIO for a whole-byte transaction if the host cannot
+clock exactly 263 bits. Padding the 85-pin frame causes rejection.
+
+**Isolated logic bench only.** Use the [slow initial timing and reset sequence](LAB.md#pinzilla--dspic33ak512mps512-tqfp128-only).
+Raw and stream lack frame validation. Keep motors, gate drivers and power
+stages disconnected. CPU independence of the DMA paths awaits board tests.
+
+## Try a feedback loop
 
 ![Verilator samples from a thermal hysteresis loop and a peak current limiter](feedback.svg)
 
@@ -18,19 +53,12 @@ The blue signal feeds back into the circuit. The green trace drives a **simulate
 load. The red lines are thresholds. In the lower trace, a sample can overshoot
 100 before the gate drops. Time is in model ticks. No board results yet.
 
-## Try the feedback loop
-
 On a bare PIC32CM1216MC00048, connect PA07 to PA04 through 10 kΩ and
 PA04 to ground through 1 µF. Two comparators and a latch should alternately
 charge and discharge the capacitor while the CPU sleeps. The ideal period
 is 2.72 ms. [Build cm3 and measure it](LAB.md#start-with-a-real-feedback-loop).
 
-**Logic bench only.** Disconnect drivers, power stages and motors. Read the
-[pin assignments and limits](LAB.md) first. Pinzilla assigns RF7 three roles.
-Raw and stream attempt CPU-free transfers.
-The full 85-lane version polls. No physical autonomy claim yet.
-
-## Start with a circuit
+## Generate a reference circuit
 
 ```sh
 git clone https://github.com/OnigiriCore/CpuLesMcu.git
@@ -42,22 +70,30 @@ python3 cook.py thermostat /tmp/thermal
 ```
 
 Choose fresh output directories. Each gets one synthesizable SystemVerilog module
-and a JSON manifest. The first listed candidate is the default. A different
-candidate changes the intended mapping, not the reference behavior. No network,
+and a JSON manifest. The first listed candidate is the default. The part selection records the intended device in the manifest.
+The circuit behavior stays the same. No network,
 compiler or board is needed to generate a module.
 
-| Recipe | What to try | RTL mapping goal | LUT4 / FF |
-|---|---|---|---:|
-| `pinzilla` | Sample 64 inputs while updating masked direction and data | AK · Z2 | 430 / 411 |
-| `tripwire` | Shut off eight gates and require a fresh arm edge | AK, CK · Z2 | 11 / 2 |
-| `thermostat` | Hold state between two thresholds, turn off on invalid input | CM · Z1 | 51 / 1 |
-| `current_keeper` | Limit each pulse, even when the demand stays high | AK, CK · Z2 | 23 / 2 |
-| `pulse_catcher` | Measure high time and period on four independent channels | AK, CM · Z2 | 270 / 276 |
-| `event_recorder` | Freeze a ring with up to 11 pre-trigger samples, the crossing and four later samples | AK, CM · Z2 | 315 / 205 |
-| `dead_man` | Drop eight outputs after eight ticks without a rising heartbeat | Q · Z0, CK · Z2 | 19 / 5 |
-| `wave_machine` | Swap two eight-word waveform banks without tearing | AK, CM · Z2 | 219 / 213 |
-| `pulse_translator` | Divide by four, delay two ticks, pulse for three | T, Q · Z0 | 13 / 7 |
-| `tiny_asic` | Interlock with three inputs, two outputs and edge re-arm | T · Z0 | 4 / 2 |
+## Ten circuits and their intended devices
+
+RTL means *register-transfer level*. Here it is a clocked model of the
+circuit written in SystemVerilog. “Mapping” means choosing MCU peripherals
+to reproduce the model. For example, the thermostat uses two comparators
+and a latch. The generator emits a model and a manifest. The separate
+[bench firmware](LAB.md#choose-a-test) shows which functions run on each MCU.
+
+| Recipe | Reference behavior | Candidate MCU | CPU goal | Model LUT4 / FF |
+|---|---|---|---|---:|
+| `pinzilla` | Sample 64 inputs while updating masked direction and data | AK | Z2 | 430 / 411 |
+| `tripwire` | Shut off eight gates and require a fresh arm edge | AK, CK | Z2 | 11 / 2 |
+| `thermostat` | Hold state between two thresholds, turn off on invalid input | CM | Z1 | 51 / 1 |
+| `current_keeper` | Limit each pulse, even when the demand stays high | AK, CK | Z2 | 23 / 2 |
+| `pulse_catcher` | Measure high time and period on four independent channels | AK, CM | Z2 | 270 / 276 |
+| `event_recorder` | Freeze a ring with up to 11 pre-trigger samples, the crossing and four later samples | AK, CM | Z2 | 315 / 205 |
+| `dead_man` | Drop eight outputs after eight ticks without a rising heartbeat | Q, CK | Z0, Z2 respectively | 19 / 5 |
+| `wave_machine` | Swap two eight-word waveform banks without tearing | AK, CM | Z2 | 219 / 213 |
+| `pulse_translator` | Divide by four, delay two ticks, pulse for three | T, Q | Z0 | 13 / 7 |
+| `tiny_asic` | Interlock with three inputs, two outputs and edge re-arm | T | Z0 | 4 / 2 |
 
 AK = dsPIC33AK512MPS512 · CK = dsPIC33CK256MP508 · CM = PIC32CM1216MC00048 ·
 Q = PIC18F56Q35 · T = PIC16F13214.
@@ -65,7 +101,7 @@ Q = PIC18F56Q35 · T = PIC16F13214.
 **Z0** aims for zero CPU instructions from reset. **Z1** allows setup then
 sleep. **Z2** allows CPU activity elsewhere with no service routine in the
 steady-state path. These are targets. None has passed a physical autonomy test.
-Generic Yosys LUT4 and flip-flop counts describe the reference model only.
+The last column counts generic four-input lookup tables and flip-flops from Yosys. These numbers describe the model, not MCU resource use.
 The MCU implementation needs dedicated peripherals, configuration and routing.
 There is no path to flash an SV file onto a dsPIC.
 

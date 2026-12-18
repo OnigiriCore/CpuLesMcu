@@ -18,6 +18,7 @@ for n in 64 80 82 85; do
         sed -e 's/^inhibit,RF7,/COMMIT,RF7,/' -e 's/^SDO1,RF3,/unused,RF3,/' \
             "$out/map$n/pads.csv" >"$out/raw$n.csv"
         grep -q '^COMMIT,RF7,' "$out/raw$n.csv"
+        sed 's/^COMMIT,RF7,/HOLD_LOW,RF7,/' "$out/raw$n.csv" >"$out/stream$n.csv"
     fi
     if [ "$n" = 82 ]; then continue; fi
     for feedback in 35 39; do
@@ -28,6 +29,8 @@ for n in 64 80 82 85; do
 done
 
 python3 bench_io.py test "$out"
+python3 -B vectors.py "$out"
+python3 timing.py >"$out/timing.csv"
 
 dsc() {
     name=$1
@@ -40,18 +43,23 @@ dsc() {
 }
 part=33AK512MPS512 pack=$DFP/xc16 fam=dsPIC33A
 for n in 64 80 85; do dsc "full$n" -DPIN_WIDTH="$n" pin_lab.c; done
+for n in 64 80 82; do dsc "stream$n" -DPIN_WIDTH="$n" -DRAW_DMA -DSTREAM pin_lab.c; done
 for n in 64 80 82; do dsc "raw$n" -DPIN_WIDTH="$n" -DRAW_DMA pin_lab.c; done
+dsc "$part-arm" -DAPP=2 -DEDGE_ARM pwm_lab.c
 for i in 2 4; do dsc "$part-$i" -DAPP="$i" pwm_lab.c; done
 part=33CK256MP508 pack=$CK/xc16 fam=dsPIC33C
+dsc "$part-arm" -DAPP=2 -DEDGE_ARM pwm_lab.c
 for i in 2 4; do dsc "$part-$i" -DAPP="$i" pwm_lab.c; done
 
-for i in 3 5 6 7 8 9; do
+for variant in 3 5 6 7 8 8live 9; do
+    extra=
+    if [ "$variant" = 8live ]; then extra=-DLIVE; fi
     "$XC32/xc32-gcc" -mprocessor=PIC32CM1216MC00048 -mdfp="$CM" -std=c11 \
         -Wall -Wextra -Werror -O2 -I"$HAL/include" -I"$HAL/targets/pic32cm1216mc00048" \
-        -DLOGIC_FIXTURE -DAPP="$i" cm_lab.c -o "$out/cm$i.elf"
-    "$XC32/xc32-bin2hex" "$out/cm$i.elf"
+        -DLOGIC_FIXTURE -DAPP="${variant%live}" $extra cm_lab.c -o "$out/cm$variant.elf"
+    "$XC32/xc32-bin2hex" "$out/cm$variant.elf"
 done
-python3 cm_lab_test.py "$out"
+python3 -B cm_lab_test.py "$out"
 
 pic() {
     mkdir "$out/$1-$2"
@@ -64,11 +72,13 @@ pic 16F13214 tiny "$T"
 pic 18F56Q35 tiny "$Q"
 pic 18F56Q35 lease "$Q"
 
+python3 halt.py "$out/experimental"
+python3 tail_audit.py "$out"
 cd "$out"
 python3 - <<'PY'
 from pathlib import Path
 images=sorted(Path('.').rglob('*.hex'))
-if len(images)!=19:
+if len(images)!=28:
     raise ValueError(images)
 for image in images:
     records=image.read_text().splitlines()
@@ -83,7 +93,7 @@ for image in images:
             size+=rec[0]
     if not size:
         raise ValueError(image)
-print('PASS 19 nonempty Intel HEX files with valid record checksums')
+print('PASS 28 nonempty Intel HEX files with valid record checksums')
 PY
 sha256sum *.hex */*.hex > images.sha256
 sha256sum -c images.sha256

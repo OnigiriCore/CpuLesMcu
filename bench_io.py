@@ -17,15 +17,15 @@ def frame(kind, n, data, mask=None, drive=None, pads=None):
     if kind == "full" and n in (64, 80, 85):
         wire = "10100101" + bits(mask) + bits(drive) + bits(data)
         action = "CS high after final falling edge. RF7 must stay low."
-    elif kind == "raw" and n in (64, 80, 82) and mask is drive is None:
+    elif kind in ("raw","stream") and n in (64, 80, 82) and mask is drive is None:
         bits(data)
         assigned = {}
-        commit = False
+        role = []
         with Path(pads).open(newline="") as f:
             for row in csv.DictReader(f):
                 name = row["proposal"]
-                if name == "COMMIT" and row["pad"] == "RF7":
-                    commit = True
+                if row["pad"] == "RF7":
+                    role.append(name)
                 if name.startswith("D") and name[1:].isdigit():
                     p = row["pad"]
                     k = int(name[1:])
@@ -33,8 +33,8 @@ def frame(kind, n, data, mask=None, drive=None, pads=None):
                     if p[0] != "R" or k in assigned or target in assigned.values():
                         raise ValueError("duplicate or invalid pin")
                     assigned[k] = target
-        if not commit:
-            raise ValueError("use rawN.csv with RF7 as COMMIT")
+        if role != ["COMMIT" if kind=="raw" else "HOLD_LOW"]:
+            raise ValueError("wrong RF7 role for "+kind)
         if sorted(assigned) != list(range(n)):
             raise ValueError("pad map width mismatch")
         words = [0]*(5 if n == 64 else 7)
@@ -47,6 +47,8 @@ def frame(kind, n, data, mask=None, drive=None, pads=None):
             words[i] |= ((data >> k) & 1) << b
         wire = "".join(f"{w:016b}" for w in words)
         action = "CS high, verify RX drain, pulse RF7 high once. Reset after partial traffic."
+        if kind=="stream":
+            action="Hold RF7 low. Commit requested on last RX word. Reset on framing error."
     else:
         raise ValueError("wrong protocol, width or fields")
     result = dict(bits=len(wire), mosi_msb_first=wire, finish=action)
@@ -101,6 +103,14 @@ def test(root):
         v = frame("raw", n, (1 << n)-1, pads=m)
         assert v["hex"] == "ffffffe5fffcfff1"+("" if n == 64 else "07ff0f60")+end
         assert frame("raw", n, 1, pads=m)["hex"] == "0001"+"0"*(v["bits"]//4-4)
+        stream = Path(root)/f"stream{n}.csv"
+        assert frame("stream", n, (1 << n)-1, pads=stream)["hex"] == v["hex"]
+        for kind, wrong in (("raw",stream), ("stream",m)):
+            try:
+                frame(kind,n,0,pads=wrong)
+            except ValueError:
+                continue
+            raise AssertionError("incompatible map")
     # Generate an ideal RC trajectory, then deliberately corrupt its levels and timestamps.
     x, q = 0.4, 0
     buf = io.StringIO()
@@ -128,12 +138,12 @@ def test(root):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="mode", required=True)
-    for mode in ("full", "raw"):
+    for mode in ("full", "raw", "stream"):
         p = sub.add_parser(mode)
         p.add_argument("width", type=int)
         for field in (("mask", "drive", "data") if mode == "full" else ("data",)):
             p.add_argument(field, type=lambda x: int(x, 0))
-        if mode == "raw":
+        if mode != "full":
             p.add_argument("pads")
     p = sub.add_parser("scope")
     p.add_argument("csv")

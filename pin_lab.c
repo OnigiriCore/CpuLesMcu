@@ -128,7 +128,14 @@ static volatile uint16_t words[COUNT] __attribute__((aligned(4)));
     DMA##n##CHbits.RELOADD=1; DMA##n##CHbits.RELOADC=1; \
     DMA##n##CHbits.CHEN=1; \
 } while(0)
-#define COMMIT(n,p) CHANNEL(n,1,&words[(n)-1],&LAT##p,1,0)
+#ifdef STREAM
+/* DS70005591D Table 13-2, repeated chaining. DMA errors can also signal
+ * DMA0: use only a trusted continuous source and discard after any error. */
+#define TRIGGER 0x59
+#else
+#define TRIGGER 1
+#endif
+#define COMMIT(n,p) CHANNEL(n,TRIGGER,&words[(n)-1],&LAT##p,1,0)
 static bool start_dma(void)
 {
     if ((PORTF&0x86u)!=4 || DMACONbits.ON || SPI1CON1bits.ON) return false;
@@ -144,6 +151,12 @@ static bool start_dma(void)
     DMALOW=(uintptr_t)words;
     DMAHIGH=(uintptr_t)words+sizeof words-1;
     CHANNEL(0,6,&SPI1BUF,words,COUNT,1);
+#ifdef STREAM
+    _DMA0IE=0; _DMA0IF=0;
+    DMA0CHbits.CHEN=0;
+    DMA0CHbits.DONEEN=1;
+    DMA0CHbits.CHEN=1;
+#endif
     COMMIT(1,A); COMMIT(2,B); COMMIT(3,C); COMMIT(4,D); COMMIT(5,E);
 #if PIN_WIDTH>64
     COMMIT(6,F); COMMIT(7,G);
@@ -162,7 +175,11 @@ int main(void)
     release();
     ANSELA=0; ANSELB&=~0xffe5u; ANSELE&=~3u; ANSELF&=~1u;
 #ifdef RAW_DMA
+#ifdef STREAM
+    lab_status=start_dma()?0x600d3000u+PIN_WIDTH:0xe0000001u;
+#else
     lab_status=start_dma()?0x600d1000u+PIN_WIDTH:0xe0000001u;
+#endif
     for (;;) __asm__ volatile("nop");
 #else
     setup();

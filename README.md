@@ -6,8 +6,9 @@
 
 Try a 64-line SPI expander, capture the last eleven samples before a fault,
 or cut a PWM pulse at a current threshold. Ten executable circuits define
-what the hardware should do. Five Microchip parts now have 19 bench builds
-covering these ten experiments. The hardware versions have specific limits.
+what the hardware should do. Five Microchip parts now have 25 bench builds
+covering these ten experiments, plus three experimental startup layouts.
+See [logic captures, CPU use and measured limits of the tests](VALIDATION.md).
 
 [日本語](README.ja.md) · [Active firmware](LAB.md) · [Passive probes](BENCH.md) · [RTL](recipes.sv) · [Tests](recipe_tb.sv)
 
@@ -25,8 +26,8 @@ charge and discharge the capacitor while the CPU sleeps. The ideal period
 is 2.72 ms. [Build cm3 and measure it](LAB.md#start-with-a-real-feedback-loop).
 
 **Logic bench only.** Disconnect drivers, power stages and motors. Read the
-[pin assignments and limits](LAB.md) first. The two Pinzilla protocols
-give RF7 different roles. Only the raw variant attempts CPU-free transfers.
+[pin assignments and limits](LAB.md) first. Pinzilla assigns RF7 three roles.
+Raw and stream attempt CPU-free transfers.
 The full 85-lane version polls. No physical autonomy claim yet.
 
 ## Start with a circuit
@@ -92,6 +93,7 @@ sh check.sh
 - [build_lab.sh](build_lab.sh) builds the active variants separately using
   XC-DSC, XC32 and XC8. It never programs a board. See [LAB.md](LAB.md) for
   the checks, pin maps and differences from the model.
+- [saleae_check.py](saleae_check.py) checks Logic 2 captures. Try the [synthetic vectors](VALIDATION.md#test-an-existing-capture) before wiring hardware.
 
 ## License
 

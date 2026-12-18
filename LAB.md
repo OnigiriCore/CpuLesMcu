@@ -8,10 +8,14 @@ errata first. Use high impedance probes and current-limited test signals.
 Run only one image at a time. A DIM or evaluation board can already drive
 these pins. Never connect two outputs.
 
-**Status on 2026-12-18** · 19 cross-linked images on five parts. Each has a
+**Status on 2026-12-18** · 25 cross-linked bench images on five parts. Each has a
 specific experiment below. No MCU has been observed on a scope. The [reference
 circuits](recipes.sv) specify the full behavior. Each row below lists the
 hardware differences that still matter.
+
+[New paths, timing and capture checks](VALIDATION.md) cover stream, -arm,
+cm8live and the separate review-only startup configurations. Do not flash the
+experimental directory as a normal baseline.
 
 ## Build and identify the image
 
@@ -35,7 +39,7 @@ For dsPIC and CM, read `lab_status` once after setup. Zero means no completion.
 A high nibble of E means stop and inspect the clock, mux or synchronization
 condition. CM timeouts and dsPIC clock timeouts include the source line in
 the low bits. Normal setup gives 0x600D0000 plus the recipe number, except
-Pinzilla which adds 0x1000 + N (raw) or 0x2000 + N (full). Setup success
+Pinzilla which adds 0x1000 + N (raw), 0x2000 + N (full) or 0x3000 + N (stream). Setup success
 does not certify any subsequent events. PIC16/18 use the output checks below.
 Stop on a wrong idle level, reset, unexpected edge, missing clock, stuck busy
 bit or transfer error. Isolate signals, return to reset and retain the capture.
@@ -44,15 +48,15 @@ bit or transfer error. Isolate signals, return to reset and retain the capture.
 
 | # | Image under the output directory | First observation and boundary |
 |---|---|---|
-| 1 Pinzilla | full64/80/85.hex or raw64/80/82.hex | See the incompatible protocols below. Only raw is an autonomous candidate. |
-| 2 Tripwire | 33AK512MPS512-2.hex or 33CK256MP508-2.hex | Raise CMP1A through the threshold. Expect eight high outputs on AK or one on CK to go low and stay there after input falls. Reset with a low input to restart. No arm input. |
+| 1 Pinzilla | full64/80/85.hex or raw/stream 64/80/82.hex | See the incompatible protocols below. Raw and stream are autonomous candidates. |
+| 2 Tripwire | 33AK512MPS512-2.hex or 33CK256MP508-2.hex | Raise CMP1A through the threshold. Expect eight high outputs on AK or one on CK to go low and stay there after input falls. Reset with a low input to restart. For edge rearm see the separate -arm images. |
 | 3 Thermostat | cm3.hex | PA04 → AC0/1 → CCL RS → PA07. Start above the upper threshold. Sweep down, then back up. No sensor-disconnect detector. See RC experiment. |
 | 4 Current Keeper | 33AK512MPS512-4.hex or 33CK256MP508-4.hex | Ramp CMP1A through threshold during PG1H high. Expect truncation until end of cycle, no reassertion with sustained trip. No blanking or separate validity channel. |
-| 5 Pulse Catcher | cm5.hex | PA16…19 → EXTINT0…3 → TC0…3 PPW → DMA. Measure the latest period and high time in capture[i][0..1]. No overflow flag in the exported pair. |
+| 5 Pulse Catcher | cm5.hex | PA16…19 → EXTINT0…3 → TC0…3 PPW → DMA. Measure the latest period and high time in capture[i][0..1]. Check the separate overflow array. |
 | 6 Event Recorder | cm6.hex | Drive PA02 below half VDDANA for ≥20 samples, then step above. Check ring and TC0 STOP. Post-trigger count depends on latency. No valid mask or early-fill counter. |
 | 7 Dead Man | 18F56Q35-lease/lease.hex or cm7.hex | Q35 repeats one heartbeat lease on eight pins. CM provides one output. Neither stores an eight-bit demand mask. |
-| 8 Wave Machine | cm8.hex | Observe PA02 DAC at high impedance. Two fixed banks of eight codes loop via DMA. No live producer or pending-update handshake. |
-| 9 Pulse Translator | cm9.hex | Apply four isolated rising edges on PA16. PA07 should rise after 2000 timer ticks and fall 3000 ticks later. The divider continues while busy. No drop flag. |
+| 8 Wave Machine | cm8.hex | Observe PA02 DAC at high impedance. Two fixed banks of eight codes loop via DMA. For updates use cm8live.hex. |
+| 9 Pulse Translator | cm9.hex | Apply four isolated rising edges on PA16. PA07 should rise after 2000 timer ticks and fall 3000 ticks later. PA25 indicates busy. DMA clears the phase at completion. |
 | 10 Tiny ASIC | 16F13214-tiny/tiny.hex or 18F56Q35-tiny/tiny.hex | Request, permit and fault feed two CLCs. Check fresh-edge restart on RA4 and lock on RA5. CPU initializes before sleep. |
 
 ## Start with a real feedback loop
@@ -103,6 +107,9 @@ MISO bus. The poller has finite release latency and can miss narrow events.
 Monitor accepted/rejected. The 85-lane transaction is exactly 263 bits.
 No padded byte is valid. There is no autonomous timeout or atomic port commit.
 
+**Stream** uses streamN.csv, with RF7 held low. Read the
+[stream conditions](VALIDATION.md#pinzilla-stream) before connecting signals.
+
 **Raw** uses a different harness. Use **rawN.csv**. RF3 stays unused.
 **RF7 is now COMMIT. Hold it low at reset. There is no inhibit on RF7.**
 DMA0 collects one 16-bit SPI word per physical port. DMA1…5 or DMA1…7
@@ -147,7 +154,7 @@ The current limiter requests automatic release synchronized to end of cycle.
 ## CM timing and memory
 
 Start from reset with no bootloader and confirm GCLK0. The numbers here
-assume 4 MHz. All six programs request IDLE and execute WFI.
+assume 4 MHz. All seven programs request IDLE and execute WFI.
 
 - **Capture** uses divide-by-16. Try 1, 2, 3 and 4 ms periods with 25% high.
   Expect 250, 500, 750 and 1000 counts within quantization. Discard the first
@@ -156,8 +163,8 @@ assume 4 MHz. All six programs request IDLE and execute WFI.
 - **Recorder** uses OTP5 calibration, a 12-bit ADC and a 4096-clock cadence.
   ADC result >2047 starts TC1. After 18432 clocks a DMA byte requests STOP
   on TC0. Expect 11 earlier points, the crossing and four later points after
-  fill. Read writeback[0].dst to locate the next write in the physical ring
-  (wrap the end address to zero). Check with an indexed ramp. A threshold
+  fill. Inspect writeback[0].count after DMA drain. The inferred next slot is
+  (16 − remaining) modulo 16. Check with an indexed ramp. A threshold
   that stays high must not postpone freeze. Verify final conversion latency.
 - **Lease** routes PA16 rising edges to TC0 retrigger and CCL set. TC0 resets
   the latch after 8000 divide-by-64 ticks (128 ms). Try 50 ms between edges,
@@ -173,7 +180,7 @@ assume 4 MHz. All six programs request IDLE and execute WFI.
 
 ## PIC logic tests
 
-Both parts explicitly leave CPU halt and automatic CLB loading off.
+The regular sleep images for both parts explicitly leave CPU halt and automatic CLB loading off.
 They run setup code and then SLEEP. Verify wake sources and retention.
 
 - **Tiny** holds RA0 request and RA1 permit low, fault high (RA2 on PIC16,
@@ -191,10 +198,10 @@ They run setup code and then SLEEP. Verify wake sources and retention.
 
 ## Evidence and source notes
 
-- [Build](build_lab.sh) checks 19 Intel HEX files. [Host tests](logic_test.c)
+- [Build](build_lab.sh) checks 28 Intel HEX files including 3 data-only experiments. [Host tests](logic_test.c)
   exercise 1000 frames per full width and all 32768 five-step input histories
   for each CLC routing table. These model logic and register storage only.
-- [Unicorn checks](cm_lab_test.py) execute main through WFI in six linked
+- [Unicorn checks](cm_lab_test.py) execute main through WFI in seven linked
   XC32 images, plus one forced stall per image. Ready/stop bits are simulated.
   No analog behavior, timing, actual DMA beat, reset vector or sleep retention
   is proven. Use instance trigger IDs 22/25/28/31 and 36 from the device

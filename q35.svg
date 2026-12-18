@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 354" role="img" aria-labelledby="title desc">
+<title id="title">PIC18F56Q35 · Two UART frames with SCK stopped</title>
+<desc id="desc">Illustrative 8N1 bit cells. The two outputs send A5 and 53 at 115200 baud while the SPI clock stays low. No physical measurements.</desc>
+<rect width="960" height="354" rx="20" fill="#0c1b2a"/>
+<g font-family="system-ui,sans-serif" fill="#f2f6fa">
+<text x="32" y="42" font-size="23" font-weight="700">PIC18F56Q35</text>
+<text x="928" y="42" text-anchor="end" font-size="18" fill="#c5d5e4">CLB  /  2 × UART  /  115200 baud</text>
+<path d="M32 61H928" stroke="#365066"/>
+<g font-family="monospace" font-size="17" fill="#afc6d9" text-anchor="middle">
+<path d="M190 102V282" stroke="#30465b" stroke-dasharray="4 5"/><text x="225" y="92">START</text>
+<path d="M260 102V282" stroke="#30465b" stroke-dasharray="4 5"/><text x="295" y="92">D0</text>
+<path d="M330 102V282" stroke="#30465b" stroke-dasharray="4 5"/><text x="365" y="92">D1</text>
+<path d="M400 102V282" stroke="#30465b" stroke-dasharray="4 5"/><text x="435" y="92">D2</text>
+<path d="M470 102V282" stroke="#30465b" stroke-dasharray="4 5"/><text x="505" y="92">D3</text>
+<path d="M540 102V282" stroke="#30465b" stroke-dasharray="4 5"/><text x="575" y="92">D4</text>
+<path d="M610 102V282" stroke="#30465b" stroke-dasharray="4 5"/><text x="645" y="92">D5</text>
+<path d="M680 102V282" stroke="#30465b" stroke-dasharray="4 5"/><text x="715" y="92">D6</text>
+<path d="M750 102V282" stroke="#30465b" stroke-dasharray="4 5"/><text x="785" y="92">D7</text>
+<path d="M820 102V282" stroke="#30465b" stroke-dasharray="4 5"/><text x="855" y="92">STOP</text>
+<path d="M890 102V282" stroke="#30465b" stroke-dasharray="4 5"/></g>
+<text x="32" y="136" fill="#f7c16b" font-size="19">SPI SCK</text>
+<path d="M154 137H926" stroke="#f7c16b" stroke-width="3"/>
+<text x="32" y="189" font-size="19" fill="#51e0bc">TX0  ·  0xA5</text><path d="M154 165H190V201H260V165H330V201H400V165H470V201H540V201H610V165H680V201H750V165H820V165H890H926" stroke="#51e0bc" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<text x="32" y="257" font-size="19" fill="#88bfff">TX1  ·  0x53</text><path d="M154 233H190V269H260V233H330V233H400V269H470V269H540V233H610V269H680V233H750V269H820V233H890H926" stroke="#88bfff" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<path d="M190 293v10m0-5h700m0-5v10" stroke="#93a8bf"/>
+<text x="540" y="329" font-size="17" text-anchor="middle" fill="#d8e4ee">86.81 µs  ·  8N1, LSB first  ·  ideal timing</text></g></svg>

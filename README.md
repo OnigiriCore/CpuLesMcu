@@ -2,13 +2,21 @@
 
 # CpuLesMcu
 
-**What can a microcontroller do while the CPU sits still?**
+**Stop the SPI clock. Watch two UARTs finish their frames.**
 
-Read up to **85 GPIO pins over SPI** on a dsPIC33AK512MPS512, build a
-two-threshold oscillator with a PIC32CM, or latch a fault without an interrupt.
-Explore ten circuits in simulation and compare them with the
-[25 bench images for five MCUs](LAB.md#choose-a-test). Three more images
-explore startup. **Board measurements are still pending.**
+![PIC18F56Q35 sends A5 and 53 with SCK held low. Ideal timing diagram.](q35.svg)
+
+Our flagship is the **PIC18F56Q35**. In the SoloV25 experiment, a 3.6864 MHz
+clock drives two **115200-baud, full-duplex 8N1** channels in the configurable
+logic block (CLB). The host supplies bytes. The CLB handles framing and receive
+sampling even while SCK is still. Each receiver holds one byte. Continuous
+traffic needs timely host service and there is no next-byte TX FIFO.
+
+Microchip's tool routed this design twice. **Board validation is pending.**
+[See the Q35 results and try the two included Q35 firmware examples](Q35.md).
+SoloV25 is documented as a research result. Its design files are separate.
+Then explore [85 GPIOs](#pinzilla--read-and-drive-gpio-over-spi),
+[a feedback loop](#try-a-feedback-loop) or [all ten models](#ten-circuits-and-their-intended-devices).
 
 [日本語](README.ja.md) · [Bench firmware](LAB.md) · [Input probes](BENCH.md) · [Validation](VALIDATION.md) · [Models](recipes.sv) · [Tests](recipe_tb.sv)
 
@@ -19,9 +27,13 @@ to do. The harness changes with the image. [Check the pin map first](LAB.md#pinz
 
 | Image | GPIO counts | GPIO readback | How outputs change | RF7 |
 |---|---|---|---|---|
+| [sense85](DUPLEX.md) | 85 | DMA, prior frame | All lanes stay inputs | Hold low |
+| [duplex85](DUPLEX.md) | 85 | DMA, prior frame | Host checks echo, DMA sequences direction and data | 24 pulses |
 | full | 64, 80, 85 | Yes, via MISO | CPU polls SPI signals and updates masked direction and data | High inhibits |
 | raw | 64, 80, 82 | No | DMA writes fixed output banks on a commit edge | Rising edge commits |
 | stream | 64, 80, 82 | No | DMA writes fixed output banks on receive completion | Hold low |
+
+**Build sense85 and duplex85 separately.** They use a [64-word protocol](DUPLEX.md) with mandatory gaps. The original 25 images and three startup experiments use [build_lab.sh](LAB.md).
 
 **Read without changing any pins.** In full mode, use SPI mode 0, MSB first.
 Send `A5` followed by three N-bit fields, all zero. The zero mask preserves
@@ -41,7 +53,7 @@ selection, before committing changes at CS release. A read of an output returns
 its pad level. Use 80 GPIO for a whole-byte transaction if the host cannot
 clock exactly 263 bits. Padding the 85-pin frame causes rejection.
 
-**Isolated logic bench only.** Use the [slow initial timing and reset sequence](LAB.md#pinzilla--dspic33ak512mps512-tqfp128-only).
+**Isolated logic bench only.** For full, raw and stream use the [slow initial timing and reset sequence](LAB.md#pinzilla--dspic33ak512mps512-tqfp128-only).
 Raw and stream lack frame validation. Keep motors, gate drivers and power
 stages disconnected. CPU independence of the DMA paths awaits board tests.
 

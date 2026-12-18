@@ -92,6 +92,10 @@ for glitches and compare the period separately. No scope file is supplied.
 
 ## Pinzilla · dsPIC33AK512MPS512 TQFP128 only
 
+For the separate **sense85 and duplex85** DMA experiments, use
+[their own build, pin map and 64-word procedure](DUPLEX.md). RF7 is STEP
+on duplex85. The instructions below cover full, raw and stream only.
+
 Start with CS high on RF2, idle low SCK on RF1 and MOSI on RF0. Use mode 0
 MSB first. Reset between protocols. Verify only unloaded pins. Look up
 the individual pad numbers before probing. External logic must provide

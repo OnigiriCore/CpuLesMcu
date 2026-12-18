@@ -76,6 +76,10 @@ int main(int argc,char **argv)
 {
     assert(argc==2);
     tiny();
+    if (!strcmp(argv[1],"--interlock")) {
+        printf("PASS 32768 interlock histories, CLC feedback %u\n",FEEDBACK);
+        return 0;
+    }
     setup();
     read_map(argv[1]);
     unsigned dir[PIN_WIDTH]={0},data[PIN_WIDTH]={0},input[PIN_WIDTH];

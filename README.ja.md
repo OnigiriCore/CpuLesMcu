@@ -1,114 +1,166 @@
-<img align="right" src="onigiri-icon.svg" width="104" alt="CpuLesMcu">
+<img align="right" src="onigiri-icon.svg" width="80" alt="">
 
 # CpuLesMcu
 
-**SPIを止めても、2本のUARTはフレームを最後まで送れる。**
+[English](README.md) · [10回路の一覧](#circuits) · [GPIOの選び方](#gpio) · [実機試験](LAB.md)
 
-![PIC18F56Q35でSCKを止めたまま2バイトを並列送信する例。理想波形](q35.svg)
+**マイコンの周辺回路だけで、どこまで動かせる？**  
+PIC、dsPIC、PIC32CMで、通信・計測・制御をCPUから周辺回路に任せる実験集です。
 
-看板は **PIC18F56Q35**。SoloV25は、独立した3.6864 MHzの基準で
-**115200 baud・8N1・全二重×2** を動かすCLB回路です。
-ホストが渡すのは1バイト。スタート・データ・ストップの送受信はCLBが担当します。
-SCKを止めても、書込み済みの送信と受信は進みます。各RXの保持は1バイト、
-TXの次バイト用FIFOはありません。連続通信にはホストの供給・回収期限があります。
+## PIC18F56Q35 ─ SPIを止めてもUARTは送信を続ける
 
-**Microchip公式ツールで2回配線成立、実機未確認**。この研究例と、
-公開中の[8出力監視・インターロックの試し方とByteDietの検証結果](Q35.md)を紹介します。
-SoloV25の設計ファイルと最適化ツールはこのリポジトリには含まれません。
-次は[85本のGPIO](#pinzilla-で入力を読む出力を変える)と[閉ループ](#feedback-loop)へ。
+![SPIクロック停止中にUART 2系統が0xA5と0x53を送る理想波形](q35.svg)
 
-[English](README.md) · [実機用ファームと試験手順](LAB.md) · [出力を有効にしない検査](BENCH.md) · [回路モデル](recipes.sv)
+ホストが渡すのは1バイトずつ。Q35のプログラム可能な論理回路（CLB）が独立した3.6864 MHzのクロックで、**115200 baud・8N1・全二重2系統**の送受信を処理します。各受信器が保持できるのは1バイトで、送信側にも次のバイトを待たせるバッファはありません。連続通信にはホストが期限内に読み書きする必要があります。
 
-## Pinzilla で入力を読む、出力を変える
+[SoloV25](Q35.md) はシミュレーションで動作を確認し、Microchip公式ツールで2回配線に成功しました。図は理想波形です。設計ファイルは非公開で、下の10回路とは別の研究例です。
 
-dsPIC33AK512MPS512 の TQFP128 向けです。入力専用ならsense85、マスク付きSPIならfullを選びます。
-[端子表と初期状態](LAB.md#pinzilla--dspic33ak512mps512-tqfp128-only)を確認してください。RF7の役割が異なります。
+## まず何を試す？
 
-| ファーム | GPIO本数 | 入力の読出し | 出力の更新方法 | RF7 |
-|---|---|---|---|---|
-| [sense85](DUPLEX.md) | 85 | DMAで前回の入力を返す | 全レーン入力固定 | Low固定 |
-| [duplex85](DUPLEX.md) | 85 | DMAで前回の入力を返す | ホストが受信内容を照合後、DMAで方向と値を順に更新 | 24パルス |
-| full | 64・80・85 | MISOで可能 | CPUがSPI信号を監視し、マスクで指定した方向と値を更新 | Highで出力禁止 |
-| raw | 64・80・82 | 非対応 | 確定信号でDMAが固定出力を更新 | 立上りで確定 |
-| stream | 64・80・82 | 非対応 | 受信完了でDMAが固定出力を更新 | Low固定 |
+| やりたいこと | 最初に開くもの |
+|---|---|
+| 基板なしでQ35の動作を確認 | [インターロックのPCテスト](#quickstart) |
+| Q35でハートビート断で8出力を止める | [ハートビートと配線](LAB.md#pic-logic-tests) |
+| SPIで最大85本のGPIOを扱う | [Pinzillaの比較表](#gpio) |
+| 抵抗とコンデンサで閉ループを作る | [PIC32CMの実験](#feedback-loop) |
+| 回路モデルを生成する | [10回路と対応ファーム](#circuits) |
 
-**sense85とduplex85は専用の64語形式**です。[ビルドと配線](DUPLEX.md)を先に確認してください。
+**実機での自律動作は全機種で未確認です。** 配線前に[試験条件](LAB.md)を確認し、モータ、ゲートドライバ、電力段、負荷を切り離してください。
 
-**full版で読み取るだけなら**、モード0・MSB先頭で `A5` に続けてマスク、方向、データを各Nビット、すべてゼロで送ります。
-マスクがゼロのため方向と出力値は変わりません。外部信号をつなぐ前に入力設定を確認してください。
-方向を変える場合は直前のフレームで対象のマスクを1、方向を0で入力、1で出力に設定します。
+<a id="quickstart"></a>
 
-| 本数 | 送信パターンを表示するコマンド | 必要なSCK数 | MISOの先頭Nビット |
+## 基板なしでQ35のインターロックを試す
+
+LinuxとGCCで、要求・許可・故障の3入力を5ステップ変化させます。故障を解除しても、要求を入れ直すまで出力が復帰しないことを確認します。
+
+```sh
+git clone https://github.com/OnigiriCore/CpuLesMcu.git
+cd CpuLesMcu
+cc -std=c11 -O2 -Wall -Wextra -Werror -DFEEDBACK=39 -DPIN_WIDTH=85 logic_test.c -o /tmp/q35-test
+/tmp/q35-test --interlock
+```
+
+成功時は `PASS 32768 interlock histories, CLC feedback 39` と表示されます。[実装](tiny_lab.c)の論理設定表をPCで検査します。UARTのテストは含みません。
+
+<a id="circuits"></a>
+
+## 10回路と対応ファーム
+
+右端は[試験用ファームがある機種](LAB.md#choose-a-test)です。モデルの一部だけを実装した例もあります。たとえば `dead_man` はQ35で同じ信号を8端子に出し、CMでは1端子に出します。
+
+| 回路名 | 試せること | ファーム |
+|---|---|---|
+| `pinzilla` | SPIでGPIOを読み、方向と出力を変更 | AK |
+| `tripwire` | 異常で出力を遮断し、再許可まで保持 | AK, CK |
+| `thermostat` | 上下2つの閾値で出力を切り替える | CM |
+| `current_keeper` | 電流上限でその周期のパルスを打ち切る | AK, CK |
+| `pulse_catcher` | 4入力の周期とHigh幅を測る | CM |
+| `event_recorder` | 閾値を超えた前後のサンプルを残す | CM |
+| `dead_man` | ハートビートが途絶えたら出力を止める | Q35, CM |
+| `wave_machine` | 周期の境界で再生波形を切り替える | CM |
+| `pulse_translator` | 4分周した信号から遅延パルスを作る | CM |
+| `tiny_asic` | 故障解除後も新しい要求が来るまで待つ | Q35, PIC16 |
+
+Q35 = PIC18F56Q35 · PIC16 = PIC16F13214 · CM = PIC32CM1216MC00048  
+AK = dsPIC33AK512MPS512 · CK = dsPIC33CK256MP508
+
+<details>
+<summary>Pythonで回路モデルを生成する</summary>
+
+Python 3.10以上で未使用の出力先を指定します。
+
+```sh
+python3 cook.py pinzilla /tmp/pin64 --width 64
+python3 cook.py current_keeper /tmp/current --part dsPIC33CK256MP508
+python3 cook.py thermostat /tmp/thermal
+```
+
+[cook.py](cook.py) は[回路の記述](recipes.sv)からSystemVerilogファイルと `recipe.json` を生成します。`--part` は移植候補を選びます。回路の動作は変わりません。実機用のビルドは[別手順](LAB.md#build-and-identify-the-image)です。
+
+</details>
+
+<details>
+<summary>モデルの移植候補・CPUの目標・回路規模</summary>
+
+左から最初の候補が既定値です。Z0はリセットからCPU命令ゼロ、Z1は初期化後にスリープ、Z2は定常処理でCPUの介入不要を目指します。LUT4とFFはYosysで合成した汎用モデルの規模です。実機での使用量は別途検証が必要です。
+
+| モデル | 移植候補 | 目標 | LUT4 / FF |
+|---|---|---|---:|
+| `pinzilla` (64) | AK | Z2 | 430 / 411 |
+| `tripwire` | AK, CK | Z2 | 11 / 2 |
+| `thermostat` | CM | Z1 | 51 / 1 |
+| `current_keeper` | AK, CK | Z2 | 23 / 2 |
+| `pulse_catcher` | AK, CM | Z2 | 270 / 276 |
+| `event_recorder` | AK, CM | Z2 | 315 / 205 |
+| `dead_man` | Q35, CK | Z0, Z2 | 19 / 5 |
+| `wave_machine` | AK, CM | Z2 | 219 / 213 |
+| `pulse_translator` | PIC16, Q35 | Z0 | 13 / 7 |
+| `tiny_asic` | PIC16 | Z0 | 4 / 2 |
+
+</details>
+
+<a id="gpio"></a>
+
+## Pinzilla ─ SPIで最大85本のGPIOを扱う
+
+対象は **dsPIC33AK512MPS512、TQFP128**。入力だけなら `sense85` から始めてください。RF7は種類によって役割が変わります。切替時はリセットし、配線を確認してください。
+
+| 目的 | ファーム | 本数 | RF7 |
 |---|---|---:|---|
-| 64 | `python3 bench_io.py full 64 0 0 0` | 200 | D63〜D0 |
-| 80 | `python3 bench_io.py full 80 0 0 0` | 248 | D79〜D0 |
-| 85 | `python3 bench_io.py full 85 0 0 0` | 263 | D84〜D0 |
+| 入力専用、DMAで読み出す | [sense85](DUPLEX.md) | 85 | Low固定 |
+| 入出力、DMAで方向と値を順に更新 | [duplex85](DUPLEX.md) | 85 | 照合後に24パルス |
+| 入出力、CPUで指定ビットだけ更新 | [full](LAB.md#pinzilla--dspic33ak512mps512-tqfp128-only) | 64 / 80 / 85 | Highで禁止 |
+| 出力専用、外部信号で更新 | [raw](LAB.md#pinzilla--dspic33ak512mps512-tqfp128-only) | 64 / 80 / 82 | 立上りで確定 |
+| 出力専用、受信完了時に更新 | [stream](VALIDATION.md#pinzilla-stream) | 64 / 80 / 82 | Low固定 |
 
-コマンドは試験データを表示するだけです。[full版の実装](pin_lab.c)はCS選択時にPORTをバンク順に読みます。
-端子の状態は更新前の値で、全端子の同時サンプルではありません。出力端子も実際の端子レベルを読みます。
-**A5の送信中から**MISOを取り込んでください。更新は最後のSCK立下り後にCSを戻すと確定します。
-85本版を264クロックに丸めると更新が拒否されます。8ビット単位しか送れないホストには80本版が便利です。
-最初は[低速の試験条件](LAB.md#pinzilla--dspic33ak512mps512-tqfp128-only)に従ってください。
+**入力がいつの値か** ─ `sense85` と `duplex85` は前フレーム末尾の値を返します。初回は無効です。`full` は今回のCS選択時に読みます。いずれもポートを順に読むため、全端子の同時サンプルにはなりません。
+
+DMA版は不正フレームをデバイス側で拒否できません。転送が崩れたら出力を物理的に隔離し、両端をリセットしてください。
+
+<details>
+<summary>full版で出力を変えずに読む方法</summary>
+
+モード0、MSB先頭で `A5` に続けてマスク、方向、データを各Nビット、すべてゼロで送ります。外部信号を接続する前に対象ピンを入力にしてください。方向変更時はマスクを1にして、入力なら方向0、出力なら方向1を指定します。
+
+| パターン表示のみ | SCK数 | 最初のNビット |
+|---|---:|---|
+| `python3 bench_io.py full 64 0 0 0` | 200 | D63 → D0 |
+| `python3 bench_io.py full 80 0 0 0` | 248 | D79 → D0 |
+| `python3 bench_io.py full 85 0 0 0` | 263 | D84 → D0 |
+
+「A5」を送る最初のSCKからMISOを取り込みます。出力ピンも実際の端子レベルを返します。最後のSCK立下り後にCSを戻すと更新が確定します。85本版は264クロックに丸めると拒否されます。バイト単位のホストには80本版が便利です。
+
+</details>
 
 <a id="feedback-loop"></a>
 
-## 抵抗とコンデンサで閉ループを作る
+## PIC32CM ─ 抵抗とコンデンサで閉ループを作る
 
-![閉ループのシミュレーション。上段がヒステリシス制御、下段がピーク電流制限](feedback.svg)
+[cm3の配線と測定](LAB.md#start-with-a-real-feedback-loop)では、2個の比較器とラッチでコンデンサの充放電を切り替えます。3.3 V、10 kΩ、1 µFでの理想周期は約2.72 msです。
 
-青が模擬負荷から戻ってきた値、緑が制御出力、赤が閾値。横軸はクロック数です。
-下段では電流に相当する値が100に達すると、その周期の残りは出力を止めます。
-サンプル間の増加分だけ閾値を超える様子も確認できます。実測波形はまだありません。
+<details>
+<summary>閾値制御とピーク電流制限のシミュレーション波形</summary>
 
-PIC32CM1216MC00048 の PA07 と PA04 の間に 10 kΩ、PA04 と GND の間に 1 µF を接続。
-cm3 では、2個の比較器とRSラッチがコンデンサの充放電を切り替えます。
-3.3 V電源なら理想値は約1.083 Vで出力が上がり、約1.289 Vで下がり、1周期は約2.72 ms。
-[オシロのCSVから切替電圧と周期を求める手順](LAB.md#start-with-a-real-feedback-loop)もあります。
+![上段はヒステリシス制御、下段はピーク電流制限](feedback.svg)
 
-**ベンチ用ファームは5品種・通常25本、起動データ実験3本、新しいDMA実験2本。実機での自律動作は未確認です。**
-モータ、ゲートドライバ、電力段、負荷は物理的に外し、各ピンの既存配線を確認してください。
-下表は回路モデルの目標です。各ファームで省いた機能は[レシピ別の差分](LAB.md#choose-a-test)に記載しています。
+青は模擬負荷からのフィードバック、緑は出力、赤は閾値。横軸はクロック数です。下段では次のサンプルまでの間に電流が閾値を超えます。
 
-## 10個の回路モデルと移植候補
+</details>
 
-RTL（Register-Transfer Level）は、クロックごとにレジスタと信号がどう変化するかを記述した回路モデルです。
-ここでいうマッピングは、その動作をどのマイコンの、どの周辺回路で実現するか決めることです。
-たとえばThermostatは2個の比較器とラッチで実現します。モデルの生成と実機用ファームのビルドは別手順です。
+## 検証とビルド
 
-AKはdsPIC33AK512MPS512、CKはdsPIC33CK256MP508、CMはPIC32CM1216MC00048、
-Q35はPIC18F56Q35、PIC16はPIC16F13214です。
+| 目的 | 手順 |
+|---|---|
+| 実機を使わず85本のDMA処理を検査 | Linux、GCC、UBSan、Python 3.10以上で `python3 -B duplex_test.py` |
+| sense85とduplex85をビルド | [専用のビルドと64語の通信手順](DUPLEX.md#build-without-programming) |
+| 通常25本と起動実験3本をビルド | [環境設定](BENCH.md)と[実機用ビルド](LAB.md#build-and-identify-the-image) |
+| CPUの動作と試験の限界を確認 | [逆アセンブル結果](VALIDATION.md#inspect-a-build)と[起動実験](VALIDATION.md#experimental-automatic-startup) |
+| ロジアナの記録を判定 | [Logic 2のチャンネル順とCSV検査](VALIDATION.md#test-an-existing-capture) |
 
-| 名前 | 試せること | 移植候補 |
-|---|---|---|
-| Pinzilla | SPIの1フレームで入力を読みながら、方向と出力をビット単位で一括更新 | AK |
-| Tripwire | 異常時に8出力を遮断。再アーム信号の入れ直しを要求 | AK・CK |
-| Thermostat | 2つの閾値で加熱と冷却を切り替え、範囲内では状態を保持 | CM |
-| Current Keeper | 周期ごとにピーク電流を制限。上限超過中は再開しない | AK・CK |
-| Pulse Catcher | 独立4入力の周期とHigh幅を取得。カウンタ飽和を通知 | AK・CM |
-| Event Recorder | 最大11点の履歴、トリガ点、その後の4点を保持 | AK・CM |
-| Dead Man | ハートビートの立ち上がりが8クロック途絶えると出力を停止 | Q35・CK |
-| Wave Machine | 再生しながら別の波形を書き込み、周期の境界で切り替え | AK・CM |
-| Pulse Translator | 4分周して2クロック遅延、3クロック幅のパルスを生成 | PIC16・Q35 |
-| Tiny ASIC | 許可、要求、故障の3入力から動作許可とロック状態を生成 | PIC16 |
+<details>
+<summary>10回路の回帰試験を実行する</summary>
 
-英語版のCPU目標は、Z0がリセットからCPU命令ゼロ、Z1が初期化後にスリープ、
-Z2が定常処理にCPUの介入不要という意味です。full版はCPUが常時動きます。
-LUT4とFFの個数は汎用合成したモデルの規模を表します。各マイコンでの実際の使用量は別途評価が必要です。
-
-## 試し方
-
-Python 3.10以降で、未使用の出力先を指定します。
-
-```sh
-python3 cook.py pinzilla /tmp/port64 --width 64
-python3 cook.py thermostat /tmp/heat
-python3 cook.py current_keeper /tmp/peak --part dsPIC33CK256MP508
-```
-
-生成物は単体のSystemVerilogと対象候補を記したJSONです。品種指定は候補の照合に使います。
-専用周辺回路への変換や書き込みイメージ生成は未実装です。
-
-LinuxでVerilatorとYosysを用意したら次を実行します。
+Linux、Python 3.10以上、Verilator、C++20コンパイラ、Make、ABC付きYosysを使います。
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -117,37 +169,10 @@ python3 mutation.py
 sh check.sh
 ```
 
-回帰試験は10回路の動作、汎用論理合成、時間範囲を限定した形式検証、故障を注入した
-コピーの検出、従来のSPI変換回路を対象にします。旧版の2バイト形式はPinzillaと別です。
+[verify.py](verify.py) はモデルの合成、シミュレーション、時間範囲を限定した形式検証を行います。[mutation.py](mutation.py) は5種類の故障を検出できるか確認します。[check.sh](check.sh) は[旧SPIブリッジ](CONTRACT.md)用です。
 
-## ベンチ用ファーム
+</details>
 
-[環境変数](BENCH.md)と[XC8の設定](LAB.md#build-and-identify-the-image)を確認後、Linuxで実行します。
-下記はビルドと自己試験までです。書き込みは行いません。
+## ライセンス
 
-```sh
-LOGIC_FIXTURE=1 sh build_lab.sh /tmp/cpulab
-(cd /tmp/cpulab && sha256sum -c images.sha256)
-python3 bench_io.py test /tmp/cpulab
-```
-
-- **AK** のPinzillaは[冒頭の比較表](#pinzilla-で入力を読む出力を変える)を参照してください。DMA版は不正フレームを遮断できません。転送が崩れたらリセットしてください。
-- **AK・CK** は比較器からPWMを直接制限する試験用。従来の -2 版はリセットで復帰、-arm 版は故障解除後に新しい立ち上がりで再開。周期ごとの制限は入力が下がった後の周期境界で復帰する設計です。故障ラッチの出力はAKが8本、dsPIC33CK256MP508 が1本です。
-- **CM** は上記の閉ループに加え、4入力計測、ADC記録、無通信停止、DAC波形、分周遅延の6系統。PA16で次の波形を予約する cm8live を含む7本。リンク済みコードをArmエミュレータで検査しました。DMA転送やイベントの実時間動作、スリープ維持は実測待ちです。
-- **PIC16F13214・PIC18F56Q35** は初期化後にSLEEPするインターロック。Q35には8出力のハートビート監視もあります。CPU停止と自動ロードを指定した実験用3本は別ディレクトリに分けています。Z0の実証はまだです。
-
-測定異常、競合、想定外の出力やリセットがあれば試験を停止し、信号を切り離してログを保存してください。
-
-## ロジアナの波形を検査する
-
-ビルドで合成波形を生成します。次の例では、8出力の遮断、分周器の処理中に入った余分なエッジ、記録器のRAMを検査します。
-
-```sh
-python3 saleae_check.py arm8 /tmp/cpulab/vectors/arm8.csv --tol-us 5
-python3 saleae_check.py divide /tmp/cpulab/vectors/divide.csv
-python3 saleae_check.py ring /tmp/cpulab/vectors/ring.bin --remaining 1
-```
-
-実測では、[チャンネル順と刺激条件](VALIDATION.md#test-an-existing-capture)どおりにLogic 2で相対秒のRaw CSVを保存し、合成ファイルを差し替えます。検査項目はモードごとに異なります。実機での自律性、タイミング、電力は別に確認してください。
-
-動作中のCPUは、通常版25本のうち12本がNOPループ、7本がWFI、3本がSLEEP、3本がポーリングです。NOPではCPUが動き続けます。cm8live は波形変更指令で起床します。[性能試算と起動形式の前提](VALIDATION.md)を確認してください。
+ソースはレビュー用に公開しています。オープンソースライセンスは付与していません。

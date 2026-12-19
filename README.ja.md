@@ -9,9 +9,9 @@ PIC、dsPIC、PIC32CMで、通信・計測・制御をCPUから周辺回路に�
 
 ## 16バイトのSPIでGPIOとPWMをまとめて動かす
 
-[Swissの使い方](Swiss.md) · [Q35の回路](SwissWide.clb) · [送信データを作る](swiss.py)
+[Swissの使い方](Swiss.md) · [Q35のDMA版](swiss_native.c) · [CLB版の回路](SwissWide.clb) · [送信データ](swiss.py)
 
-Q35は9 GPIO＋8ビットPWM 2本で公式の配置配線を通過。同じフレームでdsPIC33CKは16 GPIO＋PWM 2本、AKは16 GPIO＋PWM 6本を狙います。実機動作とQ35の構成データ統合は未確認です。
+同じ16バイトで全機種のGPIO 16本とPWMを更新します。PWMはQ35で4本、dsPIC33CKで2本、AKで6本。3機種ともリンク済み、実機未確認です。別構成のQ35 CLB版は9 GPIO＋8ビットPWM 2本で公式配置配線を通過しました。
 
 ## PIC18F56Q35 ─ 最初に反応したのはどの入力？
 

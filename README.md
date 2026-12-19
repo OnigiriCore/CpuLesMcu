@@ -9,7 +9,7 @@ These experiments move communication, measurement and control from the CPU to pe
 
 ## One SPI frame, three chips
 
-[Swiss](Swiss.md) updates GPIO and PWM with 16 bytes. Start with [9 GPIO and two 8-bit PWMs on Q35](SwissWide.clb), then reuse the frame on dsPIC33CK or AK for up to six PWM channels. Official Q35 routing passed. Bench validation and Q35 image integration are pending.
+[Swiss](Swiss.md) updates GPIO and PWM with one 16-byte SPI frame. Build the [PIC18F56Q35 DMA version](swiss_native.c) for 16 GPIO and four PWM outputs, or explore [9 GPIO and two PWMs in the CLB](SwissWide.clb). The same frame drives dsPIC33CK and AK builds with two and six PWMs. All three native targets link. Hardware tests are pending.
 
 ## PIC18F56Q35 · Which input fired first?
 

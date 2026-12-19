@@ -1,6 +1,5 @@
-/* PPS + idle fixture. Default build never drives pins.
- * Supply swiss_clb_start() in the board project with the matching
- * synthesized image, clock and enable sequence. Return 1 only when ready. */
+/* PPS and Idle. Define SWISS_IMAGE only with swiss_scan.c and the
+ * corresponding firmware-mode bitstream. Standalone builds remain passive. */
 #include <xc.h>
 #if !defined(_18F56Q35) || !defined(LOGIC_FIXTURE)
 #error "Wrong fixture"
@@ -20,6 +19,8 @@ void main(void)
 {
     TRISA=TRISC=TRISF=0xff;
     ANSELA=ANSELC=ANSELF=0;
+    unsigned int guard=65535;
+    while(!VDDIO2STATbits.RDY) if(!--guard) goto park;
     CLBIN0PPS=0; CLBIN1PPS=1; CLBIN2PPS=2;
     RF0PPS=0x2e; RF1PPS=0x2f; RF2PPS=0x30; RF3PPS=0x31;
     RF4PPS=0x32; RF5PPS=0x33; RF6PPS=0x34; RF7PPS=0x35;
@@ -30,7 +31,8 @@ void main(void)
     if(CLBIN0PPS!=0 || CLBIN1PPS!=1 || CLBIN2PPS!=2 ||
        RF0PPS!=0x2e || RF1PPS!=0x2f || RF2PPS!=0x30 || RF3PPS!=0x31 ||
        RF4PPS!=0x32 || RF5PPS!=0x33 || RF6PPS!=0x34 || RF7PPS!=0x35 ||
-       (PORTA&3)!=1 || !swiss_clb_start() || !CLBCONbits.EN) goto park;
+       (PORTA&3)!=1 || !swiss_clb_start() || !CLBCONbits.EN ||
+       (PORTA&3)!=1) goto park;
     TRISF=0;
 #ifdef SWISS_WIDE
     TRISC=0xf8;

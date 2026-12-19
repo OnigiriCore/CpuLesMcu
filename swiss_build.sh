@@ -17,6 +17,7 @@ build 33CK256MP508 "$CK" dsPIC33C
 build 33AK512MPS512 "$DFP" dsPIC33A -DSWISS_LIMIT -limit
 build 33CK256MP508 "$CK" dsPIC33C -DSWISS_LIMIT -limit
 src=$PWD
+sh swiss_native.sh "$out/native"
 for mode in BASE WIDE; do
  mkdir "$out/$mode"
  (cd "$out/$mode"

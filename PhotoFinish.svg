@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 342" role="img" aria-labelledby="title desc">
+<title id="title">PhotoFinish · Six inputs, four samples</title>
+<desc id="desc">D0 and D3 tie at the trigger, D1 follows, then a quiet sample and D5. Replay returns 09, 02, 00 and 20 in hex.</desc>
+<rect width="860" height="342" rx="18" fill="#0a1520"/>
+<g font-family="system-ui,sans-serif" fill="#eff7ff">
+<text x="28" y="44" font-weight="700" font-size="31">Photo<tspan fill="#70f3c7">Finish</tspan></text>
+<text x="830" y="42" text-anchor="end" fill="#b3c9db" font-size="20">PIC18F56Q35  /  CLB</text>
+<g font-family="monospace" font-size="20" text-anchor="middle">
+<text x="53" y="124" fill="#b3c9db">D0</text>
+<text x="53" y="155" fill="#b3c9db">D1</text>
+<text x="53" y="186" fill="#b3c9db">D2</text>
+<text x="53" y="217" fill="#b3c9db">D3</text>
+<text x="53" y="248" fill="#b3c9db">D4</text>
+<text x="53" y="279" fill="#b3c9db">D5</text>
+<text x="188" y="88" fill="#ffcb76">TRIGGER</text>
+<rect x="102" y="107" width="172" height="24" rx="5" fill="#70f3c7"/>
+<text x="188" y="125" fill="#082925">1</text>
+<rect x="102" y="138" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="102" y="169" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="102" y="200" width="172" height="24" rx="5" fill="#70f3c7"/>
+<text x="188" y="218" fill="#082925">1</text>
+<rect x="102" y="231" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="102" y="262" width="172" height="24" rx="5" fill="#22394e"/>
+<text x="188" y="321" fill="#ffcb76">0x09</text>
+<text x="372" y="88" fill="#c1d5e6">+1 CLK</text>
+<rect x="286" y="107" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="286" y="138" width="172" height="24" rx="5" fill="#70f3c7"/>
+<text x="372" y="156" fill="#082925">1</text>
+<rect x="286" y="169" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="286" y="200" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="286" y="231" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="286" y="262" width="172" height="24" rx="5" fill="#22394e"/>
+<text x="372" y="321" fill="#c1d5e6">0x02</text>
+<text x="556" y="88" fill="#c1d5e6">+2 CLK</text>
+<rect x="470" y="107" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="470" y="138" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="470" y="169" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="470" y="200" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="470" y="231" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="470" y="262" width="172" height="24" rx="5" fill="#22394e"/>
+<text x="556" y="321" fill="#c1d5e6">0x00</text>
+<text x="740" y="88" fill="#c1d5e6">+3 CLK</text>
+<rect x="654" y="107" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="654" y="138" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="654" y="169" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="654" y="200" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="654" y="231" width="172" height="24" rx="5" fill="#22394e"/>
+<rect x="654" y="262" width="172" height="24" rx="5" fill="#70f3c7"/>
+<text x="740" y="280" fill="#082925">1</text>
+<text x="740" y="321" fill="#c1d5e6">0x20</text>
+<text x="53" y="321" fill="#b3c9db">OUT</text></g></g></svg>

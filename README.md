@@ -7,19 +7,21 @@
 **How much can a microcontroller do on its own?**  
 These experiments move communication, measurement and control from the CPU to peripherals on PIC, dsPIC and PIC32CM devices.
 
-## PIC18F56Q35 · Stop SPI and watch two UARTs finish their frames
+## PIC18F56Q35 · Which input fired first?
 
-![Ideal timing for two UARTs sending 0xA5 and 0x53 while SPI SCK stays low](q35.svg)
+**PhotoFinish** captures six inputs for four clocks starting at the first nonzero sample. The configurable logic block (CLB) records and replays the trace without a CPU interrupt.
 
-The host supplies bytes. An independent 3.6864 MHz clock lets the configurable logic block (CLB) handle **two full-duplex 115200-baud 8N1 channels**. Each receiver holds one byte and there is no transmit queue. The host must drain it and supply the next transmit byte on time for continuous traffic.
+![D0 and D3 tie, then D1, a quiet sample and D5](PhotoFinish.svg)
 
-**[SoloV25 results](Q35.md)** cover simulation and two successful routes in Microchip’s tool. The diagram shows ideal timing. The design files are private. This research example is separate from the ten circuits below.
+**[Try it offline](PhotoFinish.html)** · Choose **Download raw file**, open the saved HTML and press **STEP**. The initial tie reads `09`, followed by `02 → 00 → 20`. Toggle cells and press **Capture** to try your own sequence.
+
+[CLB project](PhotoFinish.clb) · [Verilog](PhotoFinish.v) · [Setup and test results](PhotoFinish.md) · [Separate dual UART study](Q35.md)
 
 ## Where to start
 
 | I want to… | Start here |
 |---|---|
-| Try Q35 without a board | [Run the interlock test](#quickstart) |
+| Test fault recovery without a board | [Run the interlock test](#quickstart) |
 | Drop eight Q35 outputs on heartbeat loss | [Wire the heartbeat demo](LAB.md#pic-logic-tests) |
 | Read or drive up to 85 GPIOs over SPI | [Choose a Pinzilla image](#gpio) |
 | Build a feedback loop with a resistor and capacitor | [Try the PIC32CM experiment](#feedback-loop) |
@@ -40,7 +42,7 @@ cc -std=c11 -O2 -Wall -Wextra -Werror -DFEEDBACK=39 -DPIN_WIDTH=85 logic_test.c 
 /tmp/q35-test --interlock
 ```
 
-Expect `PASS 32768 interlock histories, CLC feedback 39`. This checks the logic tables in [tiny_lab.c](tiny_lab.c) on the host. It does not exercise the UARTs.
+Expect `PASS 32768 interlock histories, CLC feedback 39`. This checks the logic tables in [tiny_lab.c](tiny_lab.c) on the host. This test is separate from PhotoFinish.
 
 <a id="circuits"></a>
 

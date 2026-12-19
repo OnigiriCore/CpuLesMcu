@@ -7,19 +7,21 @@
 **マイコンの周辺回路だけで、どこまで動かせる？**  
 PIC、dsPIC、PIC32CMで、通信・計測・制御をCPUから周辺回路に任せる実験集です。
 
-## PIC18F56Q35 ─ SPIを止めてもUARTは送信を続ける
+## PIC18F56Q35 ─ 最初に反応したのはどの入力？
 
-![SPIクロック停止中にUART 2系統が0xA5と0x53を送る理想波形](q35.svg)
+**PhotoFinish** は、6入力のどれかがHighになった瞬間から4回分の状態を記録するCLB回路です。記録も再生もCPUの割り込みは不要です。
 
-ホストが渡すのは1バイトずつ。Q35のプログラム可能な論理回路（CLB）が独立した3.6864 MHzのクロックで、**115200 baud・8N1・全二重2系統**の送受信を処理します。各受信器が保持できるのは1バイトで、送信側にも次のバイトを待たせるバッファはありません。連続通信にはホストが期限内に読み書きする必要があります。
+![D0とD3が同着。次がD1、全入力Lowを挟んでD5が反応する例](PhotoFinish.svg)
 
-[SoloV25](Q35.md) はシミュレーションで動作を確認し、Microchip公式ツールで2回配線に成功しました。図は理想波形です。設計ファイルは非公開で、下の10回路とは別の研究例です。
+**[ブラウザで試す](PhotoFinish.html)** ─ GitHubで「Download raw file」を選び、保存したHTMLを開いて **STEP** を押すと、同着の `09` から `02 → 00 → 20` と進みます。緑のマスを変えて「記録」を押すと自分のパターンも試せます。
+
+[公式ツール用の回路](PhotoFinish.clb) · [Verilog](PhotoFinish.v) · [配線と検証結果](PhotoFinish.md) · [別の研究例・2ch UART](Q35.md)
 
 ## まず何を試す？
 
 | やりたいこと | 最初に開くもの |
 |---|---|
-| 基板なしでQ35の動作を確認 | [インターロックのPCテスト](#quickstart) |
+| 基板なしで故障時の再起動防止を検査 | [インターロックのPCテスト](#quickstart) |
 | ハートビートが途絶えたらQ35の8出力を止める | [ハートビートと配線](LAB.md#pic-logic-tests) |
 | SPIで最大85本のGPIOを扱う | [Pinzillaの比較表](#gpio) |
 | 抵抗とコンデンサで閉ループを作る | [PIC32CMの実験](#feedback-loop) |
@@ -40,7 +42,7 @@ cc -std=c11 -O2 -Wall -Wextra -Werror -DFEEDBACK=39 -DPIN_WIDTH=85 logic_test.c 
 /tmp/q35-test --interlock
 ```
 
-成功時は `PASS 32768 interlock histories, CLC feedback 39` と表示されます。[実装](tiny_lab.c)の論理設定表をPCで検査します。UARTのテストは含みません。
+成功時は `PASS 32768 interlock histories, CLC feedback 39` と表示されます。[実装](tiny_lab.c)の論理設定表をPCで検査します。PhotoFinishとは別の実験です。
 
 <a id="circuits"></a>
 

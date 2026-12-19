@@ -1,0 +1,445 @@
+{
+  "type": "Microchip CLB Synthesizer Design",
+  "version": "2.0",
+  "name": "PhotoFinish",
+  "projectId": "4151f40d-e21a-5672-bbc2-2e6e5331c226",
+  "creationDate": "2026-12-19T00:00:00.000Z",
+  "backendversion": "https://logic.microchip.com/",
+  "device": "PIC18F56Q35",
+  "documentModels": [
+    {
+      "type": 1,
+      "id": "f7e24a44-bc08-5753-a117-970815025209",
+      "name": "PhotoFinish",
+      "text": "// Six lanes, four samples, one frozen trace. All inputs already synchronized.\n// Synchronous active-high clear. STEP is edge-sensitive only during replay.\nmodule PhotoFinish(CLK,clear,step,d0,d1,d2,d3,d4,d5,q0,q1,q2,q3,q4,q5,ready,first);\n input CLK,clear,step,d0,d1,d2,d3,d4,d5;\n output q0,q1,q2,q3,q4,q5,ready,first;\n wire [5:0] pins;\n assign pins={d5,d4,d3,d2,d1,d0};\n reg [23:0] history;\n reg [1:0] index;\n reg ready,previous;\n wire advance;\n assign advance=step && !previous;\n always @(posedge CLK) begin\n   previous<=step;\n   if(clear) begin\n     index<=0;\n     ready<=0;\n   end else if(!ready) begin\n     if((|pins) || (|index)) begin\n       history<={history[17:0],pins};\n       index<=index+1'b1;\n       if(index==3) ready<=1;\n     end\n   end else if(advance) begin\n     history<={history[17:0],history[23:18]};\n     index<=index+1'b1;\n   end\n end\n // A new trace overwrites every bit before it can become visible.\n assign first=ready && (index==0);\n assign {q5,q4,q3,q2,q1,q0}=ready ? history[23:18] : 6'b0;\nendmodule\n"
+    },
+    {
+      "type": 0,
+      "id": "99a88c78-e9eb-5656-9513-8e7ab21aa581",
+      "name": "main",
+      "data": {
+        "class": "GraphLinksModel",
+        "linkKeyProperty": "key",
+        "linkFromPortIdProperty": "fromPort",
+        "linkToPortIdProperty": "toPort",
+        "nodeDataArray": [
+          {
+            "category": "sheet",
+            "loc": "-100 -130",
+            "key": 1,
+            "angle": 0,
+            "flipX": false,
+            "refdes": "",
+            "name": "PhotoFinish",
+            "inputs": [
+              {
+                "portId": "clear",
+                "label": "clear",
+                "settings": {}
+              },
+              {
+                "portId": "step",
+                "label": "step",
+                "settings": {}
+              },
+              {
+                "portId": "d0",
+                "label": "d0",
+                "settings": {}
+              },
+              {
+                "portId": "d1",
+                "label": "d1",
+                "settings": {}
+              },
+              {
+                "portId": "d2",
+                "label": "d2",
+                "settings": {}
+              },
+              {
+                "portId": "d3",
+                "label": "d3",
+                "settings": {}
+              },
+              {
+                "portId": "d4",
+                "label": "d4",
+                "settings": {}
+              },
+              {
+                "portId": "d5",
+                "label": "d5",
+                "settings": {}
+              }
+            ],
+            "outputs": [
+              {
+                "portId": "q0",
+                "label": "q0",
+                "settings": {}
+              },
+              {
+                "portId": "q1",
+                "label": "q1",
+                "settings": {}
+              },
+              {
+                "portId": "q2",
+                "label": "q2",
+                "settings": {}
+              },
+              {
+                "portId": "q3",
+                "label": "q3",
+                "settings": {}
+              },
+              {
+                "portId": "q4",
+                "label": "q4",
+                "settings": {}
+              },
+              {
+                "portId": "q5",
+                "label": "q5",
+                "settings": {}
+              },
+              {
+                "portId": "ready",
+                "label": "ready",
+                "settings": {}
+              },
+              {
+                "portId": "first",
+                "label": "first",
+                "settings": {}
+              }
+            ],
+            "globalinputs": [
+              {
+                "portId": "CLK",
+                "label": "CLK",
+                "settings": {}
+              }
+            ],
+            "globaloutputs": []
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 -140",
+            "key": 2,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN0PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 -92",
+            "key": 3,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN1PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 -44",
+            "key": 4,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN2PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 4",
+            "key": 5,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN3PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 52",
+            "key": 6,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN4PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 100",
+            "key": 7,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN5PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 148",
+            "key": 8,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN6PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 196",
+            "key": 9,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN7PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 -140",
+            "key": 10,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL0",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 -92",
+            "key": 11,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL1",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 -44",
+            "key": 12,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL2",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 4",
+            "key": 13,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL3",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 52",
+            "key": 14,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL4",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 100",
+            "key": 15,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL5",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 148",
+            "key": 16,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL6",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 196",
+            "key": 17,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL7",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          }
+        ],
+        "linkDataArray": [
+          {
+            "from": 2,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "clear",
+            "key": -1
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "step",
+            "key": -2
+          },
+          {
+            "from": 4,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "d0",
+            "key": -3
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "d1",
+            "key": -4
+          },
+          {
+            "from": 6,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "d2",
+            "key": -5
+          },
+          {
+            "from": 7,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "d3",
+            "key": -6
+          },
+          {
+            "from": 8,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "d4",
+            "key": -7
+          },
+          {
+            "from": 9,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "d5",
+            "key": -8
+          },
+          {
+            "from": 1,
+            "to": 10,
+            "fromPort": "q0",
+            "toPort": "IN",
+            "key": -9
+          },
+          {
+            "from": 1,
+            "to": 11,
+            "fromPort": "q1",
+            "toPort": "IN",
+            "key": -10
+          },
+          {
+            "from": 1,
+            "to": 12,
+            "fromPort": "q2",
+            "toPort": "IN",
+            "key": -11
+          },
+          {
+            "from": 1,
+            "to": 13,
+            "fromPort": "q3",
+            "toPort": "IN",
+            "key": -12
+          },
+          {
+            "from": 1,
+            "to": 14,
+            "fromPort": "q4",
+            "toPort": "IN",
+            "key": -13
+          },
+          {
+            "from": 1,
+            "to": 15,
+            "fromPort": "q5",
+            "toPort": "IN",
+            "key": -14
+          },
+          {
+            "from": 1,
+            "to": 16,
+            "fromPort": "ready",
+            "toPort": "IN",
+            "key": -15
+          },
+          {
+            "from": 1,
+            "to": 17,
+            "fromPort": "first",
+            "toPort": "IN",
+            "key": -16
+          }
+        ]
+      },
+      "properties": {}
+    }
+  ],
+  "entryFile": "main",
+  "settings": [
+    {
+      "name": "clkdiv",
+      "value": "DIV1"
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "type": "Microchip CLB Synthesizer Design",
+  "version": "2.0",
+  "name": "Swiss",
+  "projectId": "bcb3a5d4-4b7c-5275-b4d7-d50e87cb00c1",
+  "creationDate": "2026-12-19T00:00:00.000Z",
+  "backendversion": "https://logic.microchip.com/",
+  "device": "PIC18F56Q35",
+  "documentModels": [
+    {
+      "type": 1,
+      "id": "391a924c-cce5-5e64-9a4e-70df23424445",
+      "name": "Swiss",
+      "text": "// Mode 0, MSB first. All three inputs use the CLB input synchronizers.\nmodule Swiss(CLK,csn,sck,mosi,q0,q1,q2,q3,q4,q5,p1,p2);\n input CLK,csn,sck,mosi;\n output q0,q1,q2,q3,q4,q5,p1,p2;\n reg prev;\n reg [21:0] tail;\n reg [5:0] gpio;\n reg [7:0] a,b,phase;\n always @(posedge CLK) begin\n   prev<=sck;\n   phase<=phase+1;\n   if(csn) begin\n     gpio<=tail[21:16];\n     a<=tail[15:8];\n     b<=tail[7:0];\n   end else if(sck && !prev) tail<={tail[20:0],mosi};\n end\n assign {q5,q4,q3,q2,q1,q0}=gpio;\n assign p1=phase<a;\n assign p2=phase<b;\nendmodule\n"
+    },
+    {
+      "type": 0,
+      "id": "e889098d-1dd0-57e1-abb3-2ce717d36ab1",
+      "name": "main",
+      "data": {
+        "class": "GraphLinksModel",
+        "linkKeyProperty": "key",
+        "linkFromPortIdProperty": "fromPort",
+        "linkToPortIdProperty": "toPort",
+        "nodeDataArray": [
+          {
+            "category": "sheet",
+            "loc": "-100 -130",
+            "key": 1,
+            "angle": 0,
+            "flipX": false,
+            "refdes": "",
+            "name": "Swiss",
+            "inputs": [
+              {
+                "portId": "csn",
+                "label": "csn",
+                "settings": {}
+              },
+              {
+                "portId": "sck",
+                "label": "sck",
+                "settings": {}
+              },
+              {
+                "portId": "mosi",
+                "label": "mosi",
+                "settings": {}
+              }
+            ],
+            "outputs": [
+              {
+                "portId": "q0",
+                "label": "q0",
+                "settings": {}
+              },
+              {
+                "portId": "q1",
+                "label": "q1",
+                "settings": {}
+              },
+              {
+                "portId": "q2",
+                "label": "q2",
+                "settings": {}
+              },
+              {
+                "portId": "q3",
+                "label": "q3",
+                "settings": {}
+              },
+              {
+                "portId": "q4",
+                "label": "q4",
+                "settings": {}
+              },
+              {
+                "portId": "q5",
+                "label": "q5",
+                "settings": {}
+              },
+              {
+                "portId": "p1",
+                "label": "p1",
+                "settings": {}
+              },
+              {
+                "portId": "p2",
+                "label": "p2",
+                "settings": {}
+              }
+            ],
+            "globalinputs": [
+              {
+                "portId": "CLK",
+                "label": "CLK",
+                "settings": {}
+              }
+            ],
+            "globaloutputs": []
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 -140",
+            "key": 2,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN0PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 -92",
+            "key": 3,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN1PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "inputport",
+            "loc": "-370 -44",
+            "key": 4,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBIN2PPS",
+            "size": "130 20",
+            "settings": {
+              "inputmodifier": "sync"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 -140",
+            "key": 5,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL0",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 -92",
+            "key": 6,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL1",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 -44",
+            "key": 7,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL2",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 4",
+            "key": 8,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL3",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 52",
+            "key": 9,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL4",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 100",
+            "key": 10,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL5",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 148",
+            "key": 11,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL6",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          },
+          {
+            "category": "outputport",
+            "loc": "360 196",
+            "key": 12,
+            "angle": 0,
+            "flipX": false,
+            "portname": "CLBOUTL7",
+            "size": "130 20",
+            "settings": {
+              "outputmodifier": "async"
+            }
+          }
+        ],
+        "linkDataArray": [
+          {
+            "from": 2,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "csn",
+            "key": -1
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "sck",
+            "key": -2
+          },
+          {
+            "from": 4,
+            "to": 1,
+            "fromPort": "OUT",
+            "toPort": "mosi",
+            "key": -3
+          },
+          {
+            "from": 1,
+            "to": 5,
+            "fromPort": "q0",
+            "toPort": "IN",
+            "key": -4
+          },
+          {
+            "from": 1,
+            "to": 6,
+            "fromPort": "q1",
+            "toPort": "IN",
+            "key": -5
+          },
+          {
+            "from": 1,
+            "to": 7,
+            "fromPort": "q2",
+            "toPort": "IN",
+            "key": -6
+          },
+          {
+            "from": 1,
+            "to": 8,
+            "fromPort": "q3",
+            "toPort": "IN",
+            "key": -7
+          },
+          {
+            "from": 1,
+            "to": 9,
+            "fromPort": "q4",
+            "toPort": "IN",
+            "key": -8
+          },
+          {
+            "from": 1,
+            "to": 10,
+            "fromPort": "q5",
+            "toPort": "IN",
+            "key": -9
+          },
+          {
+            "from": 1,
+            "to": 11,
+            "fromPort": "p1",
+            "toPort": "IN",
+            "key": -10
+          },
+          {
+            "from": 1,
+            "to": 12,
+            "fromPort": "p2",
+            "toPort": "IN",
+            "key": -11
+          }
+        ]
+      },
+      "properties": {}
+    }
+  ],
+  "entryFile": "main",
+  "settings": [
+    {
+      "name": "clkdiv",
+      "value": "DIV1"
+    }
+  ]
+}

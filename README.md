@@ -7,6 +7,10 @@
 **How much can a microcontroller do on its own?**  
 These experiments move communication, measurement and control from the CPU to peripherals on PIC, dsPIC and PIC32CM devices.
 
+## One SPI frame, three chips
+
+[Swiss](Swiss.md) updates GPIO and PWM with 16 bytes. Start with [9 GPIO and two 8-bit PWMs on Q35](SwissWide.clb), then reuse the frame on dsPIC33CK or AK for up to six PWM channels. Official Q35 routing passed. Bench validation and Q35 image integration are pending.
+
 ## PIC18F56Q35 · Which input fired first?
 
 **PhotoFinish** captures six inputs for four clocks starting at the first nonzero sample. The configurable logic block (CLB) records and replays the trace without a CPU interrupt.

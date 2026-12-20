@@ -1,0 +1,161 @@
+Hall 000 []
+Hall 001 [0, 3]
+Hall 010 [1, 4]
+Hall 011 [3, 4]
+Hall 100 [2, 5]
+Hall 101 [0, 5]
+Hall 110 [1, 2]
+Hall 111 []
+Capture, Phase, Clock and Scope decoding incl. wrap and rejected bad pairs
+DAC 1024 codes, UART TX 256 bytes and out-of-range rejection
+AVG4 target vectors, full-scale pulse lengths 0..4
+Trigger delay model: extra 2048 ticks reaches fifth boundary. Reject unqualified delays.
+Servo hysteresis truth table, ordered comparators
+Encoder 4x stimulus incl. 32-bit wrap
+Walk36 mask envelope, cross-port skew not represented
+1 85 one-hot lanes and reserved bits
+2 73 one-hot lanes and reserved bits
+3 4096 ADC patterns, wrong marker and lockout
+4 16384 ADC patterns, wrong marker and lockout
+Q35 1856 words, synthetic freeze and read
+disjoint GPIO basis and mask coverage
+Scan 28672 model replies
+ScanRail 29696 model replies
+1 0 RA2
+2 0 RB0
+3 0 RA5
+4 0 RB4
+5 0 RA7
+1 1 RA4
+1 2 RA3
+1 3 RA9
+1 4 RA10
+2 1 RB2
+2 2 RB1
+2 3 RB9
+2 4 RB8
+2 5 RB15
+3 1 RB5
+3 2 RA6
+3 3 RB13
+3 4 RF0
+3 5 RA0
+4 1 RB6
+4 2 RB7
+4 3 RB3
+4 4 RB10
+5 1 RA1
+5 2 RA11
+5 3 RA8
+26 distinct ADC pads, DMA selectors and CLC A/D/F checked
+worst ppm, baseline Hz (2036.6598778004072, 245.4989816700611)
+245 (256, 245, 0.0)
+247 (256, 247, 0.0)
+250 (256, 250, 0.0)
+253 (256, 253, 0.0)
+255 (256, 255, 0.0)
+worst ppm, baseline Hz (163.2044018558672, 251.31444643106946)
+245 (256, 245, 0.0)
+247 (256, 247, 0.0)
+250 (256, 250, 0.0)
+253 (256, 253, 0.0)
+255 (256, 255, 0.0)
+65 grids x 37 pins OK
+duplex85
+APP=1
+  8007cc:	17 72       	pwrsav    #0x1
+  8007ce:	17 72       	pwrsav    #0x1
+  800bcc:	17 72       	pwrsav    #0x1
+00004000 00000004 V _lab_status
+duplex85
+APP=2
+  8007cc:	17 72       	pwrsav    #0x1
+  8007ce:	17 72       	pwrsav    #0x1
+  800db0:	17 72       	pwrsav    #0x1
+00004000 00000004 V _lab_status
+io
+APP=1
+  800810:	17 72       	pwrsav    #0x1
+  800812:	17 72       	pwrsav    #0x1
+  800a68:	17 72       	pwrsav    #0x1
+00004000 00000004 V _status
+io
+APP=2
+  800810:	17 72       	pwrsav    #0x1
+  800812:	17 72       	pwrsav    #0x1
+  800ca8:	17 72       	pwrsav    #0x1
+00004000 00000004 V _status
+io
+APP=3
+  800804:	17 72       	pwrsav    #0x1
+  800806:	17 72       	pwrsav    #0x1
+  800f4c:	17 72       	pwrsav    #0x1
+00004000 00000004 V _status
+io
+APP=4
+  800804:	17 72       	pwrsav    #0x1
+  800806:	17 72       	pwrsav    #0x1
+  800fd8:	17 72       	pwrsav    #0x1
+00004000 00000004 V _status
+io
+APP=5
+  8007dc:	17 72       	pwrsav    #0x1
+  8007de:	17 72       	pwrsav    #0x1
+  8011b0:	17 72       	pwrsav    #0x1
+00004000 00000004 V _status
+bench
+APP=1
+  8007e4:	17 72       	pwrsav    #0x1
+  8007e6:	17 72       	pwrsav    #0x1
+  8008c4:	17 72       	pwrsav    #0x1
+00004000 00000004 V _status
+bench
+APP=2
+  8007b8:	17 72       	pwrsav    #0x1
+  8007ba:	17 72       	pwrsav    #0x1
+  800914:	17 72       	pwrsav    #0x1
+00004010 00002000 V _samples
+00004000 00000004 V _status
+bench
+APP=3
+  8007b8:	17 72       	pwrsav    #0x1
+  8007ba:	17 72       	pwrsav    #0x1
+  8008a0:	17 72       	pwrsav    #0x1
+00004010 00002000 V _samples
+00004000 00000004 V _status
+bench
+APP=4
+  8007b8:	17 72       	pwrsav    #0x1
+  8007ba:	17 72       	pwrsav    #0x1
+  8008a4:	17 72       	pwrsav    #0x1
+00004010 00002000 V _samples
+00004000 00000004 V _status
+bench
+APP=5
+  8007bc:	17 72       	pwrsav    #0x1
+  8007be:	17 72       	pwrsav    #0x1
+  800918:	17 72       	pwrsav    #0x1
+00004010 00002000 V _samples
+00004000 00000004 V _status
+logic
+APP=6
+  8007b0:	17 72       	pwrsav    #0x1
+  8007b2:	17 72       	pwrsav    #0x1
+00004000 00000004 V _status
+logic
+APP=7
+  8007b0:	17 72       	pwrsav    #0x1
+  8007b2:	17 72       	pwrsav    #0x1
+00004000 00000004 V _status
+limit
+APP=2
+  8007b8:	17 72       	pwrsav    #0x1
+  8007ba:	17 72       	pwrsav    #0x1
+  800c2c:	17 72       	pwrsav    #0x1
+00004000 00000004 V _lab_status
+limit
+APP=4
+  8007b8:	17 72       	pwrsav    #0x1
+  8007ba:	17 72       	pwrsav    #0x1
+  800a0c:	17 72       	pwrsav    #0x1
+00004000 00000004 V _lab_status

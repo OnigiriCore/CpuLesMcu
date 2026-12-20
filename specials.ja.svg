@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2676" viewBox="0 0 1200 2676"><rect width="1200" height="2676" rx="20" fill="#080f1b"/>
+<g transform="translate(12 12)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<polygon points="137.00,127.00 169.00,127.00 208.88,168.50 153.00,154.71" fill="#ffd66a" stroke="#ffd66a" stroke-width="1.6"/>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">ADC Max</text>
+<text x="278" y="151" text-anchor="start" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">26 pads</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">外部入力を順次変換</text>
+</g>
+<g transform="translate(606 12)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<polygon points="137.00,127.00 169.00,127.00 208.88,168.50 153.00,154.71" fill="#ffd66a" stroke="#ffd66a" stroke-width="1.6"/>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">ADC Sync</text>
+<text x="278" y="151" text-anchor="start" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">5 × 12 bit</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">共通トリガーで取得</text>
+</g>
+<g transform="translate(12 278)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<polygon points="137.00,127.00 169.00,127.00 208.88,168.50 153.00,154.71" fill="#ffd66a" stroke="#ffd66a" stroke-width="1.6"/>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">ADC Turbo</text>
+<text x="278" y="151" text-anchor="start" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">24 B / SPI</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">5入力をまとめて読む</text>
+</g>
+<g transform="translate(606 278)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<polygon points="137.00,127.00 169.00,127.00 208.88,168.50 153.00,154.71" fill="#ffd66a" stroke="#ffd66a" stroke-width="1.6"/>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">ADC Filter</text>
+<text x="278" y="151" text-anchor="start" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">16× · 14 bit</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">オーバーサンプリング</text>
+</g>
+<g transform="translate(12 544)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,127.00 121.00,99.29 137.00,44.00 153.00,99.29" fill="#c0a0ff" stroke="#c0a0ff" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">GPIO Turbo</text>
+<text x="278" y="151" text-anchor="start" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">73 in · 28 B</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">短いフレームで読む</text>
+</g>
+<g transform="translate(606 544)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,127.00 121.00,99.29 137.00,44.00 153.00,99.29" fill="#c0a0ff" stroke="#c0a0ff" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">GPIO Snapshot</text>
+<text x="278" y="151" text-anchor="start" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">85 in · 156 B</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">外部エッジで記録</text>
+</g>
+<g transform="translate(12 810)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,127.00 121.00,99.29 137.00,44.00 153.00,99.29" fill="#c0a0ff" stroke="#c0a0ff" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<polygon points="137.00,127.00 121.00,154.71 65.12,168.50 105.00,127.00" fill="#76baff" stroke="#76baff" stroke-width="1.6"/>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">CM</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">要ビルド</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">GPIO Change</text>
+<text x="278" y="151" text-anchor="start" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">1 in · 1 IRQ</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">入力変化を保持</text>
+</g>
+<g transform="translate(606 810)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<polygon points="137.00,127.00 121.00,154.71 65.12,168.50 105.00,127.00" fill="#76baff" stroke="#76baff" stroke-width="1.6"/>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Clock</text>
+<text x="278" y="151" text-anchor="start" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">1,024 edges</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">基準周期を測る</text>
+</g>
+<g transform="translate(12 1076)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<polygon points="137.00,127.00 121.00,154.71 65.12,168.50 105.00,127.00" fill="#76baff" stroke="#76baff" stroke-width="1.6"/>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">CM</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">要ビルド</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Capture</text>
+<text x="278" y="151" text-anchor="start" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">4 ch</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">周期と幅を記録</text>
+</g>
+<g transform="translate(606 1076)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<polygon points="137.00,127.00 169.00,127.00 208.88,168.50 153.00,154.71" fill="#ffd66a" stroke="#ffd66a" stroke-width="1.6"/>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<polygon points="137.00,127.00 121.00,154.71 65.12,168.50 105.00,127.00" fill="#76baff" stroke="#76baff" stroke-width="1.6"/>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">CM</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">要ビルド</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Trigger</text>
+<text x="278" y="151" text-anchor="start" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">16 samples</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">閾値を超えたら停止</text>
+</g>
+<g transform="translate(12 1342)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,127.00 121.00,99.29 137.00,44.00 153.00,99.29" fill="#c0a0ff" stroke="#c0a0ff" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<polygon points="137.00,127.00 121.00,154.71 65.12,168.50 105.00,127.00" fill="#76baff" stroke="#76baff" stroke-width="1.6"/>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Encoder</text>
+<text x="278" y="151" text-anchor="start" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">4 × A/B</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">回転位置を数える</text>
+</g>
+<g transform="translate(606 1342)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<text x="137" y="139" text-anchor="middle" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="36" font-weight="700">DAC</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">CM</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">要ビルド</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">DAC</text>
+<text x="278" y="151" text-anchor="start" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">10 bit</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">電圧を指定する</text>
+</g>
+<g transform="translate(12 1608)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<polygon points="137.00,127.00 153.00,99.29 208.88,85.50 169.00,127.00" fill="#ff9073" stroke="#ff9073" stroke-width="1.6"/>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#ff9073" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<polygon points="137.00,127.00 121.00,154.71 65.12,168.50 105.00,127.00" fill="#76baff" stroke="#76baff" stroke-width="1.6"/>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Safety</text>
+<text x="278" y="151" text-anchor="start" fill="#ff9073" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">8 PWM</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">遮断要求を保持</text>
+</g>
+<g transform="translate(606 1608)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,127.00 121.00,99.29 137.00,44.00 153.00,99.29" fill="#c0a0ff" stroke="#c0a0ff" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">CM</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">要ビルド</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Sequence</text>
+<text x="278" y="151" text-anchor="start" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">36 pins</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">順に1本ずつ出力</text>
+</g>
+<g transform="translate(12 1874)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<polygon points="137.00,127.00 121.00,154.71 65.12,168.50 105.00,127.00" fill="#76baff" stroke="#76baff" stroke-width="1.6"/>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">CM</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">要ビルド</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Servo</text>
+<text x="278" y="151" text-anchor="start" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">2 thresholds</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">上下限で出力を制御</text>
+</g>
+<g transform="translate(606 1874)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,127.00 121.00,99.29 137.00,44.00 153.00,99.29" fill="#c0a0ff" stroke="#c0a0ff" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Scope</text>
+<text x="278" y="151" text-anchor="start" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">8 × 1,024</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">ロジック波形を保存</text>
+</g>
+<g transform="translate(12 2140)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<polygon points="137.00,127.00 121.00,154.71 65.12,168.50 105.00,127.00" fill="#76baff" stroke="#76baff" stroke-width="1.6"/>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Motor</text>
+<text x="278" y="151" text-anchor="start" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">6 states</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">内部転流論理のみ</text>
+</g>
+<g transform="translate(606 2140)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<polygon points="137.00,127.00 153.00,154.71 137.00,210.00 121.00,154.71" fill="#4ce0ba" stroke="#4ce0ba" stroke-width="1.6"/>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">CM</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">要ビルド</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Bridge</text>
+<text x="278" y="151" text-anchor="start" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">SPI → UART</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">片方向で送信</text>
+</g>
+<g transform="translate(12 2406)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<polygon points="137.00,127.00 121.00,154.71 65.12,168.50 105.00,127.00" fill="#76baff" stroke="#76baff" stroke-width="1.6"/>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ソース</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Filter</text>
+<text x="278" y="151" text-anchor="start" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">2 of 3</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">3入力で多数決</text>
+</g>
+<g transform="translate(606 2406)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<polygon points="137.00,127.00 169.00,127.00 208.88,168.50 153.00,154.71" fill="#ffd66a" stroke="#ffd66a" stroke-width="1.6"/>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<polygon points="137.00,127.00 105.00,127.00 65.12,85.50 121.00,99.29" fill="#ff97c9" stroke="#ff97c9" stroke-width="1.6"/>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#ff97c9" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">要ビルド</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">ADC Burst</text>
+<text x="278" y="151" text-anchor="start" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">1,856 samples</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">記録後にSPIで回収</text>
+</g>
+</svg>

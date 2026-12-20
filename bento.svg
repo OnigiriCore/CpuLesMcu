@@ -46,7 +46,7 @@
 <text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
 <text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
 <text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
-<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">DESIGN</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">BUILD TBD</text>
 <text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">PWM Bento 37</text>
 <text x="278" y="151" text-anchor="start" fill="#ff9073" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">37 ch · 250 Hz</text>
 <text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Set width and phase</text>
@@ -63,7 +63,7 @@
 <text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
 <text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
 <text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
-<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">DESIGN</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">BUILD TBD</text>
 <text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">ADC Bento 28</text>
 <text x="278" y="151" text-anchor="start" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">28 ch · 10 bit</text>
 <text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Scan analog inputs</text>
@@ -80,7 +80,7 @@
 <text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
 <text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
 <text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">PIC32CM</text>
-<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">DESIGN</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">BUILD TBD</text>
 <text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">UART Bento</text>
 <text x="278" y="151" text-anchor="start" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">115.2 kbaud</text>
 <text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Send SPI bytes over TX</text>
@@ -114,7 +114,7 @@
 <polygon points="137.00,127.00 105.00,127.00 65.12,85.50 121.00,99.29" fill="#ff97c9" stroke="#ff97c9" stroke-width="1.6"/>
 <text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#ff97c9" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
 <text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
-<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">DESIGN</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">BUILD TBD</text>
 <text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">MVIO Bento 12</text>
 <text x="278" y="151" text-anchor="start" fill="#ff97c9" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">12 ch · 8 + 4</text>
 <text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Shift logic levels</text>
@@ -132,7 +132,7 @@
 <polygon points="137.00,127.00 105.00,127.00 65.12,85.50 121.00,99.29" fill="#ff97c9" stroke="#ff97c9" stroke-width="1.6"/>
 <text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#ff97c9" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
 <text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
-<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">DESIGN</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">BUILD TBD</text>
 <text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">ADC MVIO Bento</text>
 <text x="278" y="151" text-anchor="start" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">28 ch + VDDIO2</text>
 <text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Read 3.3 V via 1.8 V SPI</text>

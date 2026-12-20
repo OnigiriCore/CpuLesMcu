@@ -8,7 +8,9 @@
 
 ## Peripheral Bento · Menu
 
-Pick a **Source** link to try one of three recipes. Five **Design** entries show specifications only. Colors indicate functions. Each recipe stands alone and awaits hardware testing.
+[Task index](#index) · [More recipes](#special) · [Wiring, rates and builds](BENTO.md) · [Evidence](#tests)
+
+Start with [Logic Bento](#photo) in a browser. Colors show functions. Numbers are design values awaiting board tests.
 
 ![GPIO · PWM · ADC · UART · Logic · MVIO](bento.svg)
 
@@ -16,14 +18,55 @@ Pick a **Source** link to try one of three recipes. Five **Design** entries show
 |---|---|---|
 | [GPIO Bento 85](#gpio) | dsPIC33AK | Share 85 pins between input and output |
 | [Mixed Bento](#swiss) | PIC18F56Q35 | Update GPIO and PWM in one 16-byte SPI frame |
-| PWM Bento 37 (design) | PIC18F56Q35 | 37 outputs at 250 Hz. Budget 7.52 table updates/s at 256 steps |
-| ADC Bento 28 (design) | PIC18F56Q35 | Scan 28 inputs at 10 bits and 29.76 S/s each |
-| UART Bento (design) | PIC32CM | SPI to 115.2 kbaud UART, transmit only |
+| [PWM Bento 37](axis.c) | PIC18F56Q35 | 37 outputs at 250 Hz. Budget 7.52 table updates/s at 256 steps |
+| [ADC Bento 28](axis.c) | PIC18F56Q35 | Scan 28 inputs at 10 bits and 29.76 S/s each |
+| [UART Bento](routes.c) | PIC32CM | SPI to 115.2 kbaud UART, transmit only |
 | [Logic Bento](#photo) | PIC18F56Q35 | Capture ties on six inputs and the next three samples |
-| MVIO Bento 12 (design) | PIC18F56Q35 | Shift 12 logic levels with eight fixed forward and four return paths |
-| ADC MVIO Bento (design) | PIC18F56Q35 | Read 28 inputs on the 3.3 V side and VDDIO2 over 1.8 V SPI |
+| [MVIO Bento 12](bento_mvio.c) | PIC18F56Q35 | Shift 12 logic levels with eight fixed forward and four return paths |
+| [ADC MVIO Bento](axis.c) | PIC18F56Q35 | Read 28 inputs on the 3.3 V side and VDDIO2 over 1.8 V SPI |
 
 PWM table updates and ADC sampling assume 100 kHz SPI and include transaction gaps.
+
+<a id="special"></a>
+
+## What do you need next?
+
+<details>
+<summary>Compare 20 more profiles on the same six axes</summary>
+
+![Peripheral Bento](specials.svg)
+
+</details>
+
+AK = dsPIC33AK512MPS512 · CM = PIC32CM1216MC00048 · Q35 = PIC18F56Q35
+
+AK linked in this run. CM and Q35 need a fresh build. Select one row per image.
+
+| Menu | MCU | APP / flag | Use and limits |
+|---|---|---|---|
+| [ADC Max](io.c) | AK | 5 | 26 pads across five converters. Debug read only |
+| [ADC Sync / Turbo](io.c) | AK | 3 | Shared trigger, five 12-bit inputs in 24 B |
+| [ADC Filter](io.c) | AK | 4 | 16× oversampling, 14-bit format. ENOB unknown |
+| [GPIO Turbo](io.c) | AK | 2 | Read 73 inputs in 28 B |
+| [GPIO Snapshot](io.c) | AK | 1 | 85 inputs in 156 B, ports read sequentially |
+| [GPIO Change](routes.c) | CM | 9 | PA16 edges set PA07. PA17 rising clears it |
+| [Clock](bench.c) | AK | 4 | 1,024 reference edges. No automatic tracking |
+| [Capture](bench.c) | AK | 2 / 5 | RF7 width or RF7 to RF6 phase with DMA latency |
+| [Capture ×4](events.c) | CM | 5 | Period and pulse width on PA16–19 |
+| [Trigger](events.c) | CM | 6 | PA02 above 2047 schedules a 16-sample ring freeze. Stop index varies |
+| [Encoder](bench.c) | AK | 1 | Four A/B pairs on RE0–7, no index |
+| [DAC](routes.c) | CM | 3 | One 10-bit PA02 output, 2 B, budget 85.91 writes/s |
+| [Safety](limit.c) | AK | 2 | Trip request for eight outputs. Reset to rearm. No safety rating |
+| [Lease](bento_lease.c) | Q35 | BENTO_LEASE | Fan out one RA0 heartbeat lease to eight lines |
+| [Sequence](routes.c) | CM | 7 | Walk 36 pins at 10 ms per step. Port skew possible |
+| [Servo](events.c) | CM | 3 | PA04 to two comparators to PA07. Hysteresis only |
+| [Pulse limit](limit.c) | AK | 4 | Cycle-by-cycle cutoff, no position controller |
+| [Scope](bench.c) | AK | 3 | 1,024 RE0–7 samples on RF7. RAM readout |
+| [Motor](logic.c) | AK | 7 | Six Hall states, internal logic only. No pin or motor drive |
+| [Bridge](routes.c) | CM | 4 | SPI to UART TX only. 115.2 kbaud, input budget 92.25 B/s |
+| [Filter](logic.c) | AK | 6 | Majority of three RE inputs at one instant |
+| [ADC Burst](bento_mvio.c) | Q35 | BURST | 28 inputs plus rail, 64 each. 34.48 S/s each at 1 ms spacing. RD0 done |
+| [ADC Pair](routes.c) | CM | 6 | Two 12-bit channels at 1 kS/s each, 2,048 samples to RAM |
 
 <a id="index"></a>
 

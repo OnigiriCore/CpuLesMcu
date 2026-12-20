@@ -8,7 +8,9 @@
 
 ## Peripheral Bento · Menu
 
-**実装あり**の3品は名前から試し方へ。**設計例**の5品は仕様のみです。色は得意分野を示します。各構成は独立しており、数値は実機検証前の設計値です。
+[目的別索引](#index) · [追加レシピ](#special) · [配線・速度・ビルド](BENTO.md) · [検証範囲](#tests)
+
+まずはブラウザだけで [Logic Bento](#photo) を試せます。色は用途、数字は設計値です。実機未検証。
 
 ![GPIO · PWM · ADC · UART · Logic · MVIO](bento.ja.svg)
 
@@ -16,14 +18,55 @@
 |---|---|---|
 | [GPIO Bento 85](#gpio) | dsPIC33AK | GPIO 85本を入出力で共用 |
 | [Mixed Bento](#swiss) | PIC18F56Q35 | SPI 16バイトでGPIOとPWMを更新 |
-| PWM Bento 37（設計例） | PIC18F56Q35 | 37出力を250 Hzで反復。256段階で表更新は毎秒7.52回 |
-| ADC Bento 28（設計例） | PIC18F56Q35 | 28入力を順に計測。各10 bit、29.76 S/s |
-| UART Bento（設計例） | PIC32CM | SPIから115.2 kbaudで送信。受信なし |
+| [PWM Bento 37](axis.c) | PIC18F56Q35 | 37出力を250 Hzで反復。256段階で表更新は毎秒7.52回 |
+| [ADC Bento 28](axis.c) | PIC18F56Q35 | 28入力を順に計測。各10 bit、29.76 S/s |
+| [UART Bento](routes.c) | PIC32CM | SPIから115.2 kbaudで送信。受信なし |
 | [Logic Bento](#photo) | PIC18F56Q35 | 6入力の同着と続く3サンプルを記録 |
-| MVIO Bento 12（設計例） | PIC18F56Q35 | 12本をレベル変換。例は往路8本、復路4本で固定 |
-| ADC MVIO Bento（設計例） | PIC18F56Q35 | 1.8 VのSPIから3.3 V側の28入力とVDDIO2を読む |
+| [MVIO Bento 12](bento_mvio.c) | PIC18F56Q35 | 12本をレベル変換。例は往路8本、復路4本で固定 |
+| [ADC MVIO Bento](axis.c) | PIC18F56Q35 | 1.8 VのSPIから3.3 V側の28入力とVDDIO2を読む |
 
 PWMの表更新とADCの取得速度は、SPI 100 kHzで待ち時間を含めた試算です。
+
+<a id="special"></a>
+
+## 何を増やしたい？
+
+<details>
+<summary>追加20構成を6軸で見る</summary>
+
+![Peripheral Bento](specials.ja.svg)
+
+</details>
+
+AK = dsPIC33AK512MPS512 · CM = PIC32CM1216MC00048 · Q35 = PIC18F56Q35
+
+AKは今回リンク済み。CM・Q35は現版の再ビルド待ち。各行は別ビルド。
+
+| Menu | MCU | APP / flag | 用途と制約 |
+|---|---|---|---|
+| [ADC Max](io.c) | AK | 5 | 26端子、5基の結果レジスタを読む。SPIなし |
+| [ADC Sync / Turbo](io.c) | AK | 3 | 5入力共通トリガー。SPI 24 B、12 bit |
+| [ADC Filter](io.c) | AK | 4 | 16回の積算による14 bit形式、実効分解能は未測定 |
+| [GPIO Turbo](io.c) | AK | 2 | 入力専用73本、28 B |
+| [GPIO Snapshot](io.c) | AK | 1 | 85本、156 B。各ポートは順次取得 |
+| [GPIO Change](routes.c) | CM | 9 | PA16両エッジでPA07をセット。PA17立上りで解除 |
+| [Clock](bench.c) | AK | 4 | 基準周期を1024エッジ記録。自動追従なし |
+| [Capture](bench.c) | AK | 2 / 5 | RF7の幅またはRF7→RF6位相差。DMA遅延あり |
+| [Capture ×4](events.c) | CM | 5 | PA16〜19で4本の周期と幅を取得 |
+| [Trigger](events.c) | CM | 6 | PA02が2047超で16点リング停止を予約。停止位置は遅延依存 |
+| [Encoder](bench.c) | AK | 1 | RE0〜7を2本ずつ4軸に割当。Z相なし |
+| [DAC](routes.c) | CM | 3 | PA02に10 bit、SPI 2 B、最大予算85.91更新/s |
+| [Safety](limit.c) | AK | 2 | 8出力に遮断要求。復帰はリセット。安全保証なし |
+| [Lease](bento_lease.c) | Q35 | BENTO_LEASE | RA0の生存信号で許可を8本に複製 |
+| [Sequence](routes.c) | CM | 7 | 36本を10 msごとに順送り。ポート境界にずれあり |
+| [Servo](events.c) | CM | 3 | PA04→比較器2個→PA07。ヒステリシス制御 |
+| [Pulse limit](limit.c) | AK | 4 | 周期途中にパルスを打ち切る。位置制御なし |
+| [Scope](bench.c) | AK | 3 | RF7でRE0〜7を1024回収録。RAMから回収 |
+| [Motor](logic.c) | AK | 7 | Hall 6状態の内部論理のみ。端子出力・駆動なし |
+| [Bridge](routes.c) | CM | 4 | SPI→UART送信専用。115.2 kbaud、投入予算92.25 B/s |
+| [Filter](logic.c) | AK | 6 | RE0〜2の同時多数決。時間平均とは別 |
+| [ADC Burst](bento_mvio.c) | Q35 | BURST | 28入力＋電源、各64点。1 ms間隔なら各34.48 S/s。RD0完了通知 |
+| [ADC Pair](routes.c) | CM | 6 | 12 bit × 2、各1 kS/s × 2048点。RAMへ記録 |
 
 <a id="index"></a>
 

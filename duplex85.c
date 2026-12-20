@@ -117,5 +117,9 @@ int main(void)
         lab_status=0x600d5055u;
 #endif
     }
+#ifdef BENTO_IDLE
+    for(;;) __asm__ volatile("pwrsav #1");
+#else
     for(;;) __asm__ volatile("nop");
+#endif
 }

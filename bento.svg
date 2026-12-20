@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080" viewBox="0 0 1200 1080"><rect width="1200" height="1080" rx="20" fill="#080f1b"/>
+<g transform="translate(12 12)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,127.00 121.00,99.29 137.00,44.00 153.00,99.29" fill="#c0a0ff" stroke="#c0a0ff" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">AK</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">SOURCE</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">GPIO Bento 85</text>
+<text x="278" y="151" text-anchor="start" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">85 pins</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Switch pin directions</text>
+</g>
+<g transform="translate(606 12)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,127.00 121.00,99.29 137.00,44.00 153.00,99.29" fill="#c0a0ff" stroke="#c0a0ff" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<polygon points="137.00,127.00 153.00,99.29 208.88,85.50 169.00,127.00" fill="#ff9073" stroke="#ff9073" stroke-width="1.6"/>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#ff9073" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">SOURCE</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Mixed Bento</text>
+<text x="278" y="151" text-anchor="start" fill="#c0a0ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">GPIO + 4 PWM</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Drive both in 16 bytes</text>
+</g>
+<g transform="translate(12 278)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<polygon points="137.00,127.00 153.00,99.29 208.88,85.50 169.00,127.00" fill="#ff9073" stroke="#ff9073" stroke-width="1.6"/>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#ff9073" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">DESIGN</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">PWM Bento 37</text>
+<text x="278" y="151" text-anchor="start" fill="#ff9073" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">37 ch · 250 Hz</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Set width and phase</text>
+</g>
+<g transform="translate(606 278)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<polygon points="137.00,127.00 169.00,127.00 208.88,168.50 153.00,154.71" fill="#ffd66a" stroke="#ffd66a" stroke-width="1.6"/>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">DESIGN</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">ADC Bento 28</text>
+<text x="278" y="151" text-anchor="start" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">28 ch · 10 bit</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Scan analog inputs</text>
+</g>
+<g transform="translate(12 544)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<polygon points="137.00,127.00 153.00,154.71 137.00,210.00 121.00,154.71" fill="#4ce0ba" stroke="#4ce0ba" stroke-width="1.6"/>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">PIC32CM</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">DESIGN</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">UART Bento</text>
+<text x="278" y="151" text-anchor="start" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">115.2 kbaud</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Send SPI bytes over TX</text>
+</g>
+<g transform="translate(606 544)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<polygon points="137.00,127.00 121.00,154.71 65.12,168.50 105.00,127.00" fill="#76baff" stroke="#76baff" stroke-width="1.6"/>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
+<text x="553" y="48" text-anchor="end" fill="#4ce0ba" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">SOURCE</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">Logic Bento</text>
+<text x="278" y="151" text-anchor="start" fill="#76baff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">6 in × 4 samples</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Capture ties on first hit</text>
+</g>
+<g transform="translate(12 810)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<polygon points="137.00,127.00 105.00,127.00 65.12,85.50 121.00,99.29" fill="#ff97c9" stroke="#ff97c9" stroke-width="1.6"/>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#ff97c9" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">DESIGN</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">MVIO Bento 12</text>
+<text x="278" y="151" text-anchor="start" fill="#ff97c9" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">12 ch · 8 + 4</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Shift logic levels</text>
+</g>
+<g transform="translate(606 810)"><rect width="582" height="254" rx="15" fill="#131f31"/>
+<polygon points="137.00,44.00 208.88,85.50 208.88,168.50 137.00,210.00 65.12,168.50 65.12,85.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,72.00 184.63,99.50 184.63,154.50 137.00,182.00 89.37,154.50 89.37,99.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<polygon points="137.00,100.00 160.38,113.50 160.38,140.50 137.00,154.00 113.62,140.50 113.62,113.50" fill="none" stroke="#394c64" stroke-width="1.6"/>
+<text x="137.0" y="25.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">GPIO</text>
+<text x="230.53074360871938" y="79.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">PWM</text>
+<polygon points="137.00,127.00 169.00,127.00 208.88,168.50 153.00,154.71" fill="#ffd66a" stroke="#ffd66a" stroke-width="1.6"/>
+<text x="230.53074360871938" y="187.0" text-anchor="middle" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">ADC</text>
+<text x="137.0" y="241.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">UART</text>
+<text x="43.469256391280624" y="187.0" text-anchor="middle" fill="#94a6bd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">LOGIC</text>
+<polygon points="137.00,127.00 105.00,127.00 65.12,85.50 121.00,99.29" fill="#ff97c9" stroke="#ff97c9" stroke-width="1.6"/>
+<text x="43.46925639128064" y="78.99999999999999" text-anchor="middle" fill="#ff97c9" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">MVIO</text>
+<text x="278" y="48" text-anchor="start" fill="#a3b5cd" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="19" font-weight="700">Q35</text>
+<text x="553" y="48" text-anchor="end" fill="#ffcf86" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="17" font-weight="700">DESIGN</text>
+<text x="278" y="98" text-anchor="start" fill="#f2f6ff" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="30" font-weight="700">ADC MVIO Bento</text>
+<text x="278" y="151" text-anchor="start" fill="#ffd66a" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="28" font-weight="700">28 ch + VDDIO2</text>
+<text x="278" y="207" text-anchor="start" fill="#d3deee" font-family="DejaVu Sans,Noto Sans CJK JP,sans-serif" font-size="21" font-weight="400">Read 3.3 V via 1.8 V SPI</text>
+</g>
+</svg>

@@ -1,4 +1,4 @@
-# Pinzilla · 85 pads, two DMA experiments
+# GPIO Bento 85 · Pinzilla · 85 pads, two DMA experiments
 
 **Only use an isolated dsPIC33AK512MPS512 TQFP128 with logic probes.**
 Start with sense85. Keep the power stage, motors and external drivers disconnected.

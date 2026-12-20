@@ -6,15 +6,34 @@
 
 **CPUが休んでいる間、マイコンだけで何ができる？** 通信、計測、制御をPICやdsPICの周辺回路に任せる実験集です。初期化にCPUを使う構成もあります。
 
+## Peripheral Bento · Menu
+
+**実装あり**の3品は名前から試し方へ。**設計例**の5品は仕様のみです。色は得意分野を示します。各構成は独立しており、数値は実機検証前の設計値です。
+
+![GPIO · PWM · ADC · UART · Logic · MVIO](bento.ja.svg)
+
+| Menu | Ingredients · MCU | できること |
+|---|---|---|
+| [GPIO Bento 85](#gpio) | dsPIC33AK | GPIO 85本を入出力で共用 |
+| [Mixed Bento](#swiss) | PIC18F56Q35 | SPI 16バイトでGPIOとPWMを更新 |
+| PWM Bento 37（設計例） | PIC18F56Q35 | 37出力を250 Hzで反復。256段階で表更新は毎秒7.52回 |
+| ADC Bento 28（設計例） | PIC18F56Q35 | 28入力を順に計測。各10 bit、29.76 S/s |
+| UART Bento（設計例） | PIC32CM | SPIから115.2 kbaudで送信。受信なし |
+| [Logic Bento](#photo) | PIC18F56Q35 | 6入力の同着と続く3サンプルを記録 |
+| MVIO Bento 12（設計例） | PIC18F56Q35 | 12本をレベル変換。例は往路8本、復路4本で固定 |
+| ADC MVIO Bento（設計例） | PIC18F56Q35 | 1.8 VのSPIから3.3 V側の28入力とVDDIO2を読む |
+
+PWMの表更新とADCの取得速度は、SPI 100 kHzで待ち時間を含めた試算です。
+
 <a id="index"></a>
 
 ## 目的別の索引
 
 | やりたいこと | 読む章 | 用意するもの |
 |---|---|---|
-| 入力の同着を見分ける | [1 · PhotoFinish](#photo) | ブラウザだけ |
-| SPIでGPIOとPWMを一括更新 | [2 · Swiss](#swiss) | Q35 / dsPIC33CK / AK |
-| SPIで最大85本を読み書き | [3 · Pinzilla](#gpio) | dsPIC33AKのTQFP128版 |
+| 入力の同着を見分ける | [1 · Logic Bento](#photo) | ブラウザだけ |
+| SPIでGPIOとPWMを一括更新 | [2 · Mixed Bento](#swiss) | Q35 / dsPIC33CK / AK |
+| SPIで最大85本を読み書き | [3 · GPIO Bento 85](#gpio) | dsPIC33AKのTQFP128版 |
 | 2つの閾値で出力を安定させる | [4 · 閉ループ制御](#feedback-loop) | PIC32CM、抵抗、コンデンサ |
 | 故障解除後の再起動を防ぐ | [5 · インターロック](#quickstart) | LinuxとGCC |
 | 手持ちのマイコンで回路を選ぶ | [6 · 10回路の一覧](#circuits) | モデル生成にはPython |
@@ -25,7 +44,7 @@
 
 <a id="photo"></a>
 
-## 1. PhotoFinish ─ どの入力が最初に反応した？
+## 1. Logic Bento (PhotoFinish) ─ どの入力が最初に反応した？
 
 同じクロックで反応した入力を、割り込みの処理順に左右されずに見分けられます。PIC18F56Q35の構成可能なロジックブロック（CLB）が、最初のHighから4クロック分、6入力をまとめて記録します。
 
@@ -37,7 +56,7 @@
 
 <a id="swiss"></a>
 
-## 2. Swiss ─ SPIでGPIOとPWMをまとめて動かす
+## 2. Mixed Bento (Swiss) ─ SPIでGPIOとPWMをまとめて動かす
 
 マイコンを替えても、ホストは同じ16バイトを送れます。初期化後はフレームごとの割り込み処理が不要な設計です。入力も読みたい場合は、通信形式が異なる[Pinzilla](#gpio)を選んでください。
 
@@ -56,7 +75,7 @@ DMA版は3機種ともリンク済みです。SwissWideは公式配置配線を�
 
 <a id="gpio"></a>
 
-## 3. Pinzilla ─ 最大85本の端子を読み書きする
+## 3. GPIO Bento 85 (Pinzilla) ─ 最大85本の端子を読み書きする
 
 入力の監視、方向の切り替え、外部信号に合わせた出力更新を選べます。バイト単位でしか送れないホストから一部の端子だけを書き換えるなら、80本版の `full` が便利です。
 

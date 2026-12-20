@@ -1,4 +1,4 @@
-# Swiss · one SPI frame, three chips
+# Mixed Bento · Swiss · one SPI frame, three chips
 
 [Q35 native build](swiss_native.sh) · [Host encoder](swiss.py) · [Q35 wide](SwissWide.clb) · [Q35 compact](Swiss.clb) · [Q35 checked](SwissCheck.clb) · [dsPIC](swiss_dsc.c)
 

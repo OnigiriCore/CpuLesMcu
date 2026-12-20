@@ -6,15 +6,34 @@
 
 **What can a microcontroller do while its CPU is idle?** Explore how PIC and dsPIC peripherals capture events, drive outputs and close feedback loops. Some designs use the CPU for setup. Each experiment explains what still needs software.
 
+## Peripheral Bento · Menu
+
+Pick a **Source** link to try one of three recipes. Five **Design** entries show specifications only. Colors indicate functions. Each recipe stands alone and awaits hardware testing.
+
+![GPIO · PWM · ADC · UART · Logic · MVIO](bento.svg)
+
+| Menu | Ingredients · MCU | What it does |
+|---|---|---|
+| [GPIO Bento 85](#gpio) | dsPIC33AK | Share 85 pins between input and output |
+| [Mixed Bento](#swiss) | PIC18F56Q35 | Update GPIO and PWM in one 16-byte SPI frame |
+| PWM Bento 37 (design) | PIC18F56Q35 | 37 outputs at 250 Hz. Budget 7.52 table updates/s at 256 steps |
+| ADC Bento 28 (design) | PIC18F56Q35 | Scan 28 inputs at 10 bits and 29.76 S/s each |
+| UART Bento (design) | PIC32CM | SPI to 115.2 kbaud UART, transmit only |
+| [Logic Bento](#photo) | PIC18F56Q35 | Capture ties on six inputs and the next three samples |
+| MVIO Bento 12 (design) | PIC18F56Q35 | Shift 12 logic levels with eight fixed forward and four return paths |
+| ADC MVIO Bento (design) | PIC18F56Q35 | Read 28 inputs on the 3.3 V side and VDDIO2 over 1.8 V SPI |
+
+PWM table updates and ADC sampling assume 100 kHz SPI and include transaction gaps.
+
 <a id="index"></a>
 
 ## Start with a task
 
 | I want to… | Chapter | What I need |
 |---|---|---|
-| See which inputs fired together | [1 · PhotoFinish](#photo) | Browser only |
-| Drive GPIO and PWM in one SPI frame | [2 · Swiss](#swiss) | Q35, dsPIC33CK or AK |
-| Read or drive up to 85 pins over SPI | [3 · Pinzilla](#gpio) | dsPIC33AK, TQFP128 |
+| See which inputs fired together | [1 · Logic Bento](#photo) | Browser only |
+| Drive GPIO and PWM in one SPI frame | [2 · Mixed Bento](#swiss) | Q35, dsPIC33CK or AK |
+| Read or drive up to 85 pins over SPI | [3 · GPIO Bento 85](#gpio) | dsPIC33AK, TQFP128 |
 | See why two thresholds prevent chatter | [4 · Feedback](#feedback-loop) | PIC32CM + resistor + capacitor |
 | Check that fault recovery requires a new request | [5 · Interlock](#quickstart) | Linux + GCC |
 | Find a circuit and its matching firmware | [6 · Ten recipes](#circuits) | Python for model generation |
@@ -25,7 +44,7 @@
 
 <a id="photo"></a>
 
-## 1. PhotoFinish · Which input fired first?
+## 1. Logic Bento (PhotoFinish) · Which input fired first?
 
 Two inputs can arrive in the same clock cycle. The PIC18F56Q35 configurable logic block (CLB) saves all six input levels for four clocks starting with the first High. Replay the samples to spot ties without relying on interrupt order.
 
@@ -37,7 +56,7 @@ Two inputs can arrive in the same clock cycle. The PIC18F56Q35 configurable logi
 
 <a id="swiss"></a>
 
-## 2. Swiss · Drive GPIO and PWM with one SPI frame
+## 2. Mixed Bento (Swiss) · Drive GPIO and PWM with one SPI frame
 
 Keep the host packet unchanged when moving between chips. Send 16 bytes over SPI and the peripherals update the outputs without a per-frame interrupt. For input readback, use [Pinzilla](#gpio), which has its own protocol.
 
@@ -56,7 +75,7 @@ The three DMA builds linked. SwissWide passed official routing, but its own expo
 
 <a id="gpio"></a>
 
-## 3. Pinzilla · Read and drive up to 85 pins
+## 3. GPIO Bento 85 (Pinzilla) · Read and drive up to 85 pins
 
 Choose whether to sample inputs, change pin direction or commit outputs on an external edge. For byte-only hosts that need masked writes, choose 80-pin `full`.
 

@@ -1,4 +1,4 @@
-# PhotoFinish · PIC18F56Q35
+# Logic Bento · PhotoFinish · PIC18F56Q35
 
 [Offline demo](PhotoFinish.html) · [CLB project](PhotoFinish.clb) · [Verilog](PhotoFinish.v) · [日本語](README.ja.md)
 
